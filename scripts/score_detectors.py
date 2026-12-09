@@ -35,6 +35,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_features import exec_defs, load_notebook_code  # noqa: E402
 
 FPRS = (0.05, 0.01)
+CELL = ["task", "input", "pacing", "typing"]
+PACING_FEATS = ["mf_gap_log_med", "mf_gap_cv", "mf_gap_think_band_frac"]
 SECTION8_CELL, HELPERS_CELL, CONFIG_CELL = 29, 14, 3
 
 
@@ -73,12 +75,48 @@ def ci95(x):
     return max(0.0, x.mean() - h), min(1.0, x.mean() + h)
 
 
+def sanity(full, hum, make_xgb, transplant, ATTACKS, ALL_COLS, n_seeds, out):
+    """Positive control: same models, thresholds and seeds, but one FP-Agent agent held out of training and
+    scored (section-8 leave-one-agent-out, no transplant). Should reproduce ~100% detection."""
+    from sklearn.model_selection import GroupShuffleSplit
+    rows, t0 = [], time.time()
+    names = sorted(full.loc[full.is_agent == 1, "label"].unique())
+    for seed in range(n_seeds):
+        rng = np.random.default_rng(seed)
+        i, j = next(GroupShuffleSplit(1, test_size=0.3, random_state=seed).split(hum, groups=hum.user))
+        Htr, Hte = hum.iloc[i], hum.iloc[j]
+        for held in names:
+            Atr, Ate = full[(full.is_agent == 1) & (full.label != held)], full[full.label == held]
+            tr = pd.concat([Htr, Atr])
+            m_naive = make_xgb(tr.is_agent.values).fit(tr[ALL_COLS].to_numpy(float), tr.is_agent.values)
+            aug = [transplant(Atr, Htr, grp, rng) for k, grp in ATTACKS.items() if k not in ("none", "everything")]
+            tr2 = pd.concat([Htr, Atr] + aug)
+            m_hard = make_xgb(tr2.is_agent.values).fit(tr2[ALL_COLS].to_numpy(float), tr2.is_agent.values)
+            for name, m in [("naive", m_naive), ("hardened", m_hard)]:
+                sh = m.predict_proba(Hte[ALL_COLS].to_numpy(float))[:, 1]
+                sa = m.predict_proba(Ate[ALL_COLS].to_numpy(float))[:, 1]
+                rows.append(dict(model=name, seed=seed, held_out_agent=held, n=len(sa),
+                                 **{f"det@{int(f * 100)}%FPR": float((sa >= np.quantile(sh, 1 - f)).mean()) for f in FPRS}))
+        print(f"  sanity seed {seed}: done ({time.time() - t0:.0f}s)", flush=True)
+    D = pd.DataFrame(rows)
+    D.to_csv(out / "sanity_heldout_agents.csv", index=False)
+    cols = [f"det@{int(f * 100)}%FPR" for f in FPRS]
+    per_seed = D.groupby(["model", "seed"])[cols].mean()   # mean over held-out agents, per seed
+    summ = per_seed.groupby("model").agg(["mean", lambda x: "[%.3f, %.3f]" % ci95(x)])
+    print("Sanity, held-out FP-Agent agents (mean over agents, then seeds):")
+    print(summ.round(3).to_string())
+    print(D.groupby(["model", "held_out_agent"])[cols].mean().round(3).to_string())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="+")
     ap.add_argument("--ca-root", default=r"E:\research\continuous-auth")
     ap.add_argument("--out", default="results")
     ap.add_argument("--seeds", type=int, default=None, help="default: the notebook's N_SEEDS")
+    ap.add_argument("--sanity", action="store_true",
+                    help="also: leave-one-FP-Agent-agent-out detection with the same models/thresholds "
+                         "(results/sanity_heldout_agents.csv)")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     ca_root = Path(a.ca_root)
@@ -106,11 +144,12 @@ def main():
         feats = g["build_features"](s)
         info = meta[f]
         feats["input"], feats["pacing"] = info.get("input", "?"), info.get("pacing", "?")
+        feats["typing"] = info.get("typing", "keys")
         feats["seed_session"], feats["file"] = info.get("seed"), str(f)
         rows.append(feats)
     H = pd.concat(rows, ignore_index=True)
     H.to_csv(out / "harness_features.csv", index=False)
-    print(f"{len(H)} harness sessions:", H.groupby(["task", "input", "pacing"]).size().to_dict())
+    print(f"{len(H)} harness sessions:", H.groupby(CELL).size().to_dict())
     XH = H[ALL_COLS].to_numpy(float)
 
     # ---- detectors, section-8 protocol, all FP-Agent agents in training
@@ -132,7 +171,7 @@ def main():
             sa = m.predict_proba(XH)[:, 1]
             for k in range(len(H)):
                 score_rows.append(dict(model=name, seed=seed, file=H.file[k], task=H.task[k], input=H["input"][k],
-                                       pacing=H.pacing[k], score=float(sa[k]), n_heldout_humans=len(sh),
+                                       pacing=H.pacing[k], typing=H.typing[k], score=float(sa[k]), n_heldout_humans=len(sh),
                                        **{f"thr_{int(f * 100)}fpr": thr[f] for f in FPRS},
                                        **{f"det_{int(f * 100)}fpr": int(sa[k] >= thr[f]) for f in FPRS}))
         print(f"  seed {seed}: done ({time.time() - t0:.0f}s)", flush=True)
@@ -141,22 +180,26 @@ def main():
 
     # ---- per-cell detection rates: mean over seeds of the per-seed share detected, t-based 95% CI over seeds
     rates = []
-    per_seed = S.groupby(["model", "task", "input", "pacing", "seed"]).agg(
+    per_seed = S.groupby(["model"] + CELL + ["seed"]).agg(
         n=("score", "size"), **{f"r{int(f * 100)}": (f"det_{int(f * 100)}fpr", "mean") for f in FPRS},
         med_score=("score", "median")).reset_index()
-    for key, d in per_seed.groupby(["model", "task", "input", "pacing"]):
-        row = dict(zip(["model", "task", "input", "pacing"], key), n_sessions=int(d.n.iloc[0]), n_seeds=len(d),
+    pmed = H.groupby(CELL)[PACING_FEATS].median()
+    for key, d in per_seed.groupby(["model"] + CELL):
+        row = dict(zip(["model"] + CELL, key), n_sessions=int(d.n.iloc[0]), n_seeds=len(d),
                    median_score=round(float(d.med_score.mean()), 3))
         for f in FPRS:
             col = f"r{int(f * 100)}"
             lo, hi = ci95(d[col])
             row[f"det@{int(f * 100)}%FPR"] = round(float(d[col].mean()), 3)
             row[f"ci95@{int(f * 100)}%FPR"] = f"[{lo:.3f}, {hi:.3f}]"
+        row.update({f"med_{c[3:]}": round(float(pmed.loc[key[1:], c]), 3) for c in PACING_FEATS})
         rates.append(row)
-    R = pd.DataFrame(rates).sort_values(["model", "task", "input", "pacing"], key=lambda c: c.map({"naive": 0, "hardened": 1}).fillna(c) if c.name == "model" else c)
+    R = pd.DataFrame(rates).sort_values(["model"] + CELL, key=lambda c: c.map({"naive": 0, "hardened": 1}).fillna(c) if c.name == "model" else c)
     R.to_csv(out / "detection_rates.csv", index=False)
     pd.set_option("display.width", 220)
     print(R.to_string(index=False))
+    if a.sanity:
+        sanity(full, hum, make_xgb, transplant, ATTACKS, ALL_COLS, n_seeds, out)
     print(f"wrote {out / 'detection_rates.csv'}, {out / 'detector_scores.csv'}, {out / 'harness_features.csv'}")
 
 

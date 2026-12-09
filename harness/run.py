@@ -36,7 +36,8 @@ def _post(port, path, obj=None):
 
 
 def record(task: str, inp: str, pacing: str, trial: int, seed: int, label: str | None, port: int,
-           out: Path, site: Path | None, window=(60, 40, 1280, 900), user: str | None = None):
+           out: Path, site: Path | None, window=(60, 40, 1280, 900), user: str | None = None,
+           typing: str = "keys"):
     mod = TASKS[task]
     label = label or f"HL-{inp.upper()}-{pacing}"
     httpd, _ = serve(port, site, out) if site else serve(port, out_dir=out)
@@ -68,7 +69,7 @@ def record(task: str, inp: str, pacing: str, trial: int, seed: int, label: str |
                 backend = CDPInput(page)
             # task name as FP-Agent stores it; for humans the 2nd token is the user id (see load_sessions)
             task_name = mod.TASK_NAME + (f" {user}" if user else "")
-            info = dict(label=label, task=task_name, trial=trial, input=inp, pacing=pacing, seed=seed,
+            info = dict(label=label, task=task_name, trial=trial, input=inp, pacing=pacing, typing=typing, seed=seed,
                         harness_task=task, start_url=mod.START, browser=browser.version, os=platform.platform(),
                         window=list(window), calibration_err=cal,
                         motor_params=vars(hz.MotorParams()), key_params={k: v for k, v in vars(hz.KeyParams()).items() if k != "neighbours"},
@@ -84,7 +85,7 @@ def record(task: str, inp: str, pacing: str, trial: int, seed: int, label: str |
                 if inp == "manual":
                     input(f"Do the '{task}' task in the browser window, then press Enter here... ")
                 else:
-                    d = Driver(page, backend, pacing=pacing, seed=seed, screen_map=smap)
+                    d = Driver(page, backend, pacing=pacing, seed=seed, screen_map=smap, typing=typing)
                     d.place_cursor()
                     t0 = time.time()
                     mod.run(d)
@@ -118,6 +119,8 @@ def main():
     ap.add_argument("--task", choices=sorted(TASKS), default="shop")
     ap.add_argument("--input", choices=["os", "cdp", "manual"], default="os")
     ap.add_argument("--pacing", choices=sorted(hz.PACING), default="human")
+    ap.add_argument("--typing", choices=["keys", "fill"], default="keys",
+                    help="fill: text fields set at once without keystrokes, as FP-Agent agents do")
     ap.add_argument("--trials", type=int, default=1)
     ap.add_argument("--first-trial", type=int, default=1)
     ap.add_argument("--seed", type=int, default=0, help="seed of the first trial; trial k uses seed+k")
@@ -130,7 +133,7 @@ def main():
     for k in range(a.trials):
         trial = a.first_trial + k
         r = record(a.task, a.input, a.pacing, trial, a.seed + k, a.label, a.port, Path(a.out),
-                   Path(a.site) if a.site else None, user=a.user)
+                   Path(a.site) if a.site else None, user=a.user, typing=a.typing)
         print(f"trial {trial}: {r}")
         if r and r.get("ok") is False:
             break

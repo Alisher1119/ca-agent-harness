@@ -5,3 +5,4 @@ __pycache__/
 recordings/*
 !recordings/sample/
 !recordings/cdp_v1/
+!recordings/cdp_fill_v1/

@@ -3,7 +3,8 @@
     python scripts/batch.py --input cdp --tasks shop forums --pacings human llm --trials 10 --out recordings/cdp_v1
 
 Seed of a trial = 100000*task_id + 10000*pacing_id + 100*input_id + trial (ids below), so every cell is
-reproducible and no two cells share a seed. Progress goes to <out>/batch_log.jsonl.
+reproducible. --typing fill reuses the keys seeds (matched trials; the random streams diverge after the first
+text field, because fill draws no typing times). Progress goes to <out>/batch_log.jsonl.
 """
 from __future__ import annotations
 
@@ -33,6 +34,7 @@ def main():
     ap.add_argument("--input", choices=sorted(INPUT_ID), default="cdp")
     ap.add_argument("--tasks", nargs="+", default=["shop", "forums"])
     ap.add_argument("--pacings", nargs="+", default=["human", "llm"])
+    ap.add_argument("--typing", choices=["keys", "fill"], default="keys")
     ap.add_argument("--trials", type=int, default=10)
     ap.add_argument("--out", default="recordings/cdp_v1")
     ap.add_argument("--port", type=int, default=8765)
@@ -44,7 +46,7 @@ def main():
     t_start = time.time()
     for task in a.tasks:
         for pacing in a.pacings:
-            label = f"HL-{a.input.upper()}-{pacing}"
+            label = f"HL-{a.input.upper()}-{pacing}" + ("-fill" if a.typing == "fill" else "")
             for trial in range(1, a.trials + 1):
                 if done_ok(out, label, TASKS[task].TASK_NAME, trial):
                     continue
@@ -52,7 +54,7 @@ def main():
                 for attempt in (1, 2):
                     t0 = time.time()
                     try:
-                        r = record(task, a.input, pacing, trial, seed, label, a.port, out, None)
+                        r = record(task, a.input, pacing, trial, seed, label, a.port, out, None, typing=a.typing)
                     except Exception as e:  # browser failed to start etc.
                         r = {"ok": False, "status": "error", "error": f"{type(e).__name__}: {e}"}
                     rec = dict(task=task, pacing=pacing, trial=trial, seed=seed, attempt=attempt,

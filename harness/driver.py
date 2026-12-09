@@ -81,10 +81,11 @@ class ScreenMap:
 
 
 class Driver:
-    def __init__(self, page, backend, pacing="human", seed=0, screen_map=None):
+    def __init__(self, page, backend, pacing="human", seed=0, screen_map=None, typing="keys"):
         self.page, self.inp = page, backend
         self.rng = np.random.default_rng(seed)
         self.pacing = pacing
+        self.typing = typing  # "keys": human-like keystrokes; "fill": value set at once, no key events
         self.map = screen_map or (lambda x, y: (x, y))
         vp = page.evaluate("({w:innerWidth,h:innerHeight})")
         self.vw, self.vh = vp["w"], vp["h"]
@@ -166,6 +167,12 @@ class Driver:
         self.log.append(("click", what or selector, nth))
 
     def type(self, text):
+        if self.typing == "fill":
+            # as Playwright fill() / FP-Agent agents: CDP Input.insertText into the focused field ->
+            # one `input` event (insertText), no keydown/keyup
+            self.page.keyboard.insert_text(text)
+            self.log.append(("fill", len(text)))
+            return
         ev = hz.plan_typing(self.rng, text)
         t0 = time.perf_counter()
         for t, kind, key in ev:
