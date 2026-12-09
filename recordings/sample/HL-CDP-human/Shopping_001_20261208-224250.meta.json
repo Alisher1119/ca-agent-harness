@@ -1,0 +1,135 @@
+{
+  "label": "HL-CDP-human",
+  "task": "Shopping",
+  "trial": 1,
+  "input": "cdp",
+  "pacing": "human",
+  "seed": 0,
+  "harness_task": "shop",
+  "start_url": "/shop",
+  "browser": "158.0.8127.108",
+  "os": "Windows-11-10.0.26300-SP0",
+  "window": [
+    60,
+    40,
+    1280,
+    900
+  ],
+  "calibration_err": null,
+  "motor_params": {
+    "fitts_a": 0.1,
+    "fitts_b": 0.13,
+    "mt_sigma": 0.15,
+    "report_hz": 125.0,
+    "report_jitter": 0.15,
+    "curvature_sd": 0.06,
+    "endpoint_sd": 0.045,
+    "endpoint_perp_sd": 0.02,
+    "undershoot_bias": -0.03,
+    "tremor_px": 0.35,
+    "p_extra_correction": 0.25
+  },
+  "key_params": {
+    "hold_med": 0.095,
+    "hold_sigma": 0.3,
+    "ik_med": 0.165,
+    "ik_sigma": 0.45,
+    "word_pause_med": 0.12,
+    "p_typo": 0.03
+  },
+  "pacing_preset": [
+    0.6,
+    0.7
+  ],
+  "status": "ok",
+  "error": null,
+  "actions": [
+    [
+      "think",
+      1.409
+    ],
+    [
+      "click",
+      "search box",
+      0
+    ],
+    [
+      "think",
+      0.289
+    ],
+    [
+      "type",
+      9
+    ],
+    [
+      "think",
+      0.097
+    ],
+    [
+      "think",
+      0.869
+    ],
+    [
+      "click",
+      "#price-select",
+      0
+    ],
+    [
+      "choose",
+      "#price-select",
+      "0-50"
+    ],
+    [
+      "think",
+      1.071
+    ],
+    [
+      "click",
+      "add to cart #1",
+      0
+    ],
+    [
+      "think",
+      1.318
+    ],
+    [
+      "click",
+      "add to cart #2",
+      1
+    ],
+    [
+      "think",
+      1.062
+    ],
+    [
+      "click",
+      "add to cart #3",
+      2
+    ],
+    [
+      "think",
+      0.493
+    ],
+    [
+      "click",
+      "cart",
+      0
+    ],
+    [
+      "think",
+      0.282
+    ]
+  ],
+  "foreign_input": {
+    "mouse": 0,
+    "keys": 0
+  },
+  "n_batches": 37,
+  "n_event_frames": 589,
+  "other_posts": {
+    "/fp": 2,
+    "/end": 1
+  },
+  "wall_begin": 1796751749.2935407,
+  "wall_end": 1796751770.193188
+}

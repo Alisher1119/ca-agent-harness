@@ -1,0 +1,8 @@
+playwright>=1.50
+numpy
+pandas
+scipy
+scikit-learn
+xgboost
+ijson
+orjson
