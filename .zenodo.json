@@ -1,0 +1,22 @@
+{
+  "title": "ca-agent-harness: recorded human-like browser agent on the FP-Agent website",
+  "description": "Harness that records a scripted human-like agent (minimum-jerk pointer paths with Fitts' law timing, submovements, log-normal key timing; input through the browser automation interface or the operating-system cursor) on a local copy of the FP-Agent website with its original recorder, together with the recorded sessions, detector scores and results used in \"Dependence of Behavioural Detectors of AI Browser Agents on Mouse Movement: A Feature-Substitution Study\" (ICAIIT, Vol. 15, Iss. 2). The FP-Agent website itself is not included.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Alimova, Fotima",
+      "affiliation": "Tashkent University of Information Technologies named after Muhammad al-Khwarizmi",
+      "orcid": "0000-0002-5445-3107"
+    },
+    {
+      "name": "Khayrillaev, Alisher",
+      "affiliation": "Tashkent University of Information Technologies named after Muhammad al-Khwarizmi",
+      "orcid": "0009-0003-7969-6134"
+    }
+  ],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25012360", "relation": "isSupplementTo", "resource_type": "software"}
+  ],
+  "keywords": ["AI agent", "browser agent", "bot detection", "mouse dynamics", "behavioural biometrics", "human-like agent"]
+}
