@@ -1,141 +1,211 @@
 model,seed,held_out_agent,n,det@5%FPR,det@1%FPR
 naive,0,Atlas Agent,994,1.0,1.0
 hardened,0,Atlas Agent,994,1.0,0.8953722334004024
+pacing-aware,0,Atlas Agent,994,1.0,1.0
 naive,0,Browser Use,1139,1.0,1.0
 hardened,0,Browser Use,1139,0.9991220368744512,0.9991220368744512
+pacing-aware,0,Browser Use,1139,0.9991220368744512,0.9991220368744512
 naive,0,ChatGPT Agent,997,1.0,1.0
-hardened,0,ChatGPT Agent,997,1.0,0.9829488465396189
+hardened,0,ChatGPT Agent,997,0.9989969909729187,0.9839518555667001
+pacing-aware,0,ChatGPT Agent,997,1.0,1.0
 naive,0,Claude,1002,1.0,1.0
-hardened,0,Claude,1002,1.0,0.999001996007984
+hardened,0,Claude,1002,1.0,1.0
+pacing-aware,0,Claude,1002,1.0,1.0
 naive,0,Comet,1026,1.0,1.0
-hardened,0,Comet,1026,1.0,0.9883040935672515
+hardened,0,Comet,1026,1.0,0.9980506822612085
+pacing-aware,0,Comet,1026,1.0,1.0
 naive,0,Manus,994,1.0,1.0
 hardened,0,Manus,994,1.0,1.0
+pacing-aware,0,Manus,994,1.0,0.9979879275653923
 naive,0,Skyvern,1029,1.0,0.9980563654033042
-hardened,0,Skyvern,1029,1.0,0.9980563654033042
+hardened,0,Skyvern,1029,1.0,0.9863945578231292
+pacing-aware,0,Skyvern,1029,1.0,1.0
 naive,1,Atlas Agent,994,1.0,1.0
 hardened,1,Atlas Agent,994,1.0,0.9728370221327968
+pacing-aware,1,Atlas Agent,994,1.0,1.0
 naive,1,Browser Use,1139,1.0,1.0
 hardened,1,Browser Use,1139,0.9991220368744512,0.9991220368744512
+pacing-aware,1,Browser Use,1139,0.9991220368744512,0.9991220368744512
 naive,1,ChatGPT Agent,997,1.0,1.0
-hardened,1,ChatGPT Agent,997,1.0,0.9979939819458375
+hardened,1,ChatGPT Agent,997,0.9989969909729187,0.9979939819458375
+pacing-aware,1,ChatGPT Agent,997,1.0,1.0
 naive,1,Claude,1002,1.0,1.0
 hardened,1,Claude,1002,1.0,1.0
+pacing-aware,1,Claude,1002,1.0,1.0
 naive,1,Comet,1026,1.0,1.0
 hardened,1,Comet,1026,1.0,1.0
+pacing-aware,1,Comet,1026,1.0,1.0
 naive,1,Manus,994,1.0,1.0
-hardened,1,Manus,994,1.0,0.9919517102615694
+hardened,1,Manus,994,1.0,1.0
+pacing-aware,1,Manus,994,1.0,0.9969818913480886
 naive,1,Skyvern,1029,1.0,0.9990281827016521
-hardened,1,Skyvern,1029,1.0,0.9980563654033042
+hardened,1,Skyvern,1029,1.0,0.9941690962099126
+pacing-aware,1,Skyvern,1029,1.0,1.0
 naive,2,Atlas Agent,994,1.0,1.0
 hardened,2,Atlas Agent,994,1.0,0.9688128772635815
+pacing-aware,2,Atlas Agent,994,1.0,1.0
 naive,2,Browser Use,1139,1.0,1.0
 hardened,2,Browser Use,1139,0.9991220368744512,0.9991220368744512
+pacing-aware,2,Browser Use,1139,0.9991220368744512,0.9991220368744512
 naive,2,ChatGPT Agent,997,1.0,1.0
-hardened,2,ChatGPT Agent,997,0.9979939819458375,0.8876629889669007
+hardened,2,ChatGPT Agent,997,1.0,0.9077231695085256
+pacing-aware,2,ChatGPT Agent,997,1.0,1.0
 naive,2,Claude,1002,1.0,1.0
 hardened,2,Claude,1002,1.0,1.0
+pacing-aware,2,Claude,1002,1.0,1.0
 naive,2,Comet,1026,1.0,1.0
 hardened,2,Comet,1026,1.0,1.0
+pacing-aware,2,Comet,1026,1.0,1.0
 naive,2,Manus,994,1.0,1.0
-hardened,2,Manus,994,1.0,0.9989939637826962
+hardened,2,Manus,994,1.0,0.9929577464788732
+pacing-aware,2,Manus,994,1.0,0.9969818913480886
 naive,2,Skyvern,1029,1.0,0.9990281827016521
 hardened,2,Skyvern,1029,1.0,0.9980563654033042
+pacing-aware,2,Skyvern,1029,1.0,1.0
 naive,3,Atlas Agent,994,1.0,1.0
 hardened,3,Atlas Agent,994,1.0,1.0
+pacing-aware,3,Atlas Agent,994,1.0,1.0
 naive,3,Browser Use,1139,1.0,1.0
 hardened,3,Browser Use,1139,0.9991220368744512,0.9991220368744512
+pacing-aware,3,Browser Use,1139,0.9991220368744512,0.9991220368744512
 naive,3,ChatGPT Agent,997,1.0,1.0
-hardened,3,ChatGPT Agent,997,0.9849548645937813,0.9037111334002006
+hardened,3,ChatGPT Agent,997,0.9809428284854563,0.8505516549648947
+pacing-aware,3,ChatGPT Agent,997,1.0,1.0
 naive,3,Claude,1002,1.0,1.0
 hardened,3,Claude,1002,1.0,1.0
+pacing-aware,3,Claude,1002,1.0,1.0
 naive,3,Comet,1026,1.0,1.0
 hardened,3,Comet,1026,1.0,1.0
+pacing-aware,3,Comet,1026,1.0,1.0
 naive,3,Manus,994,1.0,1.0
-hardened,3,Manus,994,1.0,0.9979879275653923
+hardened,3,Manus,994,1.0,0.9969818913480886
+pacing-aware,3,Manus,994,1.0,0.9979879275653923
 naive,3,Skyvern,1029,1.0,0.9990281827016521
-hardened,3,Skyvern,1029,1.0,0.9980563654033042
+hardened,3,Skyvern,1029,1.0,0.9990281827016521
+pacing-aware,3,Skyvern,1029,1.0,1.0
 naive,4,Atlas Agent,994,1.0,0.9979879275653923
 hardened,4,Atlas Agent,994,1.0,0.8832997987927566
+pacing-aware,4,Atlas Agent,994,1.0,1.0
 naive,4,Browser Use,1139,1.0,1.0
-hardened,4,Browser Use,1139,0.9991220368744512,0.9982440737489026
+hardened,4,Browser Use,1139,0.9991220368744512,0.9991220368744512
+pacing-aware,4,Browser Use,1139,0.9991220368744512,0.9991220368744512
 naive,4,ChatGPT Agent,997,1.0,1.0
-hardened,4,ChatGPT Agent,997,0.9989969909729187,0.966900702106319
+hardened,4,ChatGPT Agent,997,0.9979939819458375,0.9699097291875627
+pacing-aware,4,ChatGPT Agent,997,1.0,1.0
 naive,4,Claude,1002,1.0,1.0
 hardened,4,Claude,1002,1.0,1.0
+pacing-aware,4,Claude,1002,1.0,1.0
 naive,4,Comet,1026,1.0,1.0
-hardened,4,Comet,1026,1.0,0.9541910331384016
+hardened,4,Comet,1026,1.0,0.97953216374269
+pacing-aware,4,Comet,1026,1.0,1.0
 naive,4,Manus,994,1.0,0.9989939637826962
-hardened,4,Manus,994,1.0,0.9949698189134809
+hardened,4,Manus,994,1.0,0.9979879275653923
+pacing-aware,4,Manus,994,1.0,1.0
 naive,4,Skyvern,1029,1.0,0.9990281827016521
 hardened,4,Skyvern,1029,1.0,0.9980563654033042
+pacing-aware,4,Skyvern,1029,1.0,1.0
 naive,5,Atlas Agent,994,1.0,1.0
 hardened,5,Atlas Agent,994,1.0,0.8269617706237424
+pacing-aware,5,Atlas Agent,994,1.0,1.0
 naive,5,Browser Use,1139,1.0,1.0
 hardened,5,Browser Use,1139,0.9991220368744512,0.9982440737489026
+pacing-aware,5,Browser Use,1139,0.9991220368744512,0.9991220368744512
 naive,5,ChatGPT Agent,997,1.0,1.0
-hardened,5,ChatGPT Agent,997,0.9989969909729187,0.6609829488465396
+hardened,5,ChatGPT Agent,997,0.9989969909729187,0.6850551654964895
+pacing-aware,5,ChatGPT Agent,997,1.0,1.0
 naive,5,Claude,1002,1.0,1.0
 hardened,5,Claude,1002,1.0,1.0
+pacing-aware,5,Claude,1002,1.0,1.0
 naive,5,Comet,1026,1.0,1.0
 hardened,5,Comet,1026,1.0,0.9483430799220273
+pacing-aware,5,Comet,1026,1.0,1.0
 naive,5,Manus,994,1.0,1.0
-hardened,5,Manus,994,1.0,0.9859154929577465
+hardened,5,Manus,994,1.0,0.9828973843058351
+pacing-aware,5,Manus,994,1.0,0.9969818913480886
 naive,5,Skyvern,1029,1.0,0.9980563654033042
-hardened,5,Skyvern,1029,1.0,0.9941690962099126
+hardened,5,Skyvern,1029,1.0,0.9815354713313897
+pacing-aware,5,Skyvern,1029,1.0,1.0
 naive,6,Atlas Agent,994,1.0,0.9979879275653923
 hardened,6,Atlas Agent,994,1.0,1.0
+pacing-aware,6,Atlas Agent,994,1.0,1.0
 naive,6,Browser Use,1139,1.0,1.0
 hardened,6,Browser Use,1139,0.9991220368744512,0.9991220368744512
+pacing-aware,6,Browser Use,1139,0.9991220368744512,0.9991220368744512
 naive,6,ChatGPT Agent,997,1.0,1.0
-hardened,6,ChatGPT Agent,997,1.0,0.9949849548645938
+hardened,6,ChatGPT Agent,997,1.0,0.9879638916750251
+pacing-aware,6,ChatGPT Agent,997,1.0,1.0
 naive,6,Claude,1002,1.0,1.0
 hardened,6,Claude,1002,1.0,1.0
+pacing-aware,6,Claude,1002,1.0,1.0
 naive,6,Comet,1026,1.0,0.9990253411306043
 hardened,6,Comet,1026,1.0,1.0
+pacing-aware,6,Comet,1026,1.0,1.0
 naive,6,Manus,994,1.0,0.9989939637826962
 hardened,6,Manus,994,0.9979879275653923,0.9979879275653923
+pacing-aware,6,Manus,994,1.0,1.0
 naive,6,Skyvern,1029,1.0,0.9980563654033042
 hardened,6,Skyvern,1029,1.0,1.0
+pacing-aware,6,Skyvern,1029,1.0,1.0
 naive,7,Atlas Agent,994,1.0,0.9979879275653923
 hardened,7,Atlas Agent,994,1.0,0.9758551307847082
+pacing-aware,7,Atlas Agent,994,1.0,1.0
 naive,7,Browser Use,1139,1.0,1.0
 hardened,7,Browser Use,1139,0.9991220368744512,0.9982440737489026
+pacing-aware,7,Browser Use,1139,0.9991220368744512,0.9991220368744512
 naive,7,ChatGPT Agent,997,1.0,1.0
-hardened,7,ChatGPT Agent,997,0.9979939819458375,0.921765295887663
+hardened,7,ChatGPT Agent,997,0.9979939819458375,0.8856569709127382
+pacing-aware,7,ChatGPT Agent,997,1.0,1.0
 naive,7,Claude,1002,1.0,1.0
 hardened,7,Claude,1002,1.0,1.0
+pacing-aware,7,Claude,1002,1.0,1.0
 naive,7,Comet,1026,1.0,1.0
-hardened,7,Comet,1026,1.0,0.9892787524366472
+hardened,7,Comet,1026,1.0,0.9522417153996101
+pacing-aware,7,Comet,1026,1.0,1.0
 naive,7,Manus,994,1.0,1.0
-hardened,7,Manus,994,1.0,0.9959758551307847
+hardened,7,Manus,994,1.0,0.9929577464788732
+pacing-aware,7,Manus,994,1.0,0.9969818913480886
 naive,7,Skyvern,1029,1.0,0.9990281827016521
 hardened,7,Skyvern,1029,1.0,0.9980563654033042
+pacing-aware,7,Skyvern,1029,1.0,1.0
 naive,8,Atlas Agent,994,1.0,1.0
 hardened,8,Atlas Agent,994,1.0,0.9949698189134809
+pacing-aware,8,Atlas Agent,994,1.0,1.0
 naive,8,Browser Use,1139,1.0,1.0
 hardened,8,Browser Use,1139,0.9991220368744512,0.9991220368744512
+pacing-aware,8,Browser Use,1139,0.9991220368744512,0.9991220368744512
 naive,8,ChatGPT Agent,997,1.0,1.0
-hardened,8,ChatGPT Agent,997,0.995987963891675,0.9558676028084253
+hardened,8,ChatGPT Agent,997,0.9899699097291875,0.9628886659979939
+pacing-aware,8,ChatGPT Agent,997,1.0,1.0
 naive,8,Claude,1002,1.0,1.0
 hardened,8,Claude,1002,1.0,1.0
+pacing-aware,8,Claude,1002,1.0,1.0
 naive,8,Comet,1026,1.0,1.0
 hardened,8,Comet,1026,1.0,1.0
+pacing-aware,8,Comet,1026,1.0,1.0
 naive,8,Manus,994,1.0,1.0
 hardened,8,Manus,994,1.0,0.9979879275653923
+pacing-aware,8,Manus,994,1.0,0.9979879275653923
 naive,8,Skyvern,1029,1.0,0.9990281827016521
 hardened,8,Skyvern,1029,1.0,0.9980563654033042
+pacing-aware,8,Skyvern,1029,1.0,1.0
 naive,9,Atlas Agent,994,1.0,0.9979879275653923
 hardened,9,Atlas Agent,994,1.0,1.0
+pacing-aware,9,Atlas Agent,994,1.0,1.0
 naive,9,Browser Use,1139,1.0,1.0
 hardened,9,Browser Use,1139,0.9991220368744512,0.9991220368744512
+pacing-aware,9,Browser Use,1139,0.9991220368744512,0.9991220368744512
 naive,9,ChatGPT Agent,997,1.0,1.0
-hardened,9,ChatGPT Agent,997,0.9899699097291875,0.9368104312938816
+hardened,9,ChatGPT Agent,997,0.9919759277833501,0.9608826479438315
+pacing-aware,9,ChatGPT Agent,997,1.0,1.0
 naive,9,Claude,1002,1.0,1.0
 hardened,9,Claude,1002,1.0,1.0
+pacing-aware,9,Claude,1002,1.0,1.0
 naive,9,Comet,1026,1.0,1.0
 hardened,9,Comet,1026,1.0,1.0
+pacing-aware,9,Comet,1026,1.0,1.0
 naive,9,Manus,994,1.0,0.9989939637826962
 hardened,9,Manus,994,1.0,0.9979879275653923
+pacing-aware,9,Manus,994,1.0,1.0
 naive,9,Skyvern,1029,1.0,0.9980563654033042
 hardened,9,Skyvern,1029,1.0,1.0
+pacing-aware,9,Skyvern,1029,1.0,1.0

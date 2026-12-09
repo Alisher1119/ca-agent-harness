@@ -1,0 +1,108 @@
+notebook code loaded: 84 features, N_SEEDS=10, training augmentation: {'hardened': [['mouse'], ['mouse', 'scroll'], ['mouse', 'scroll', 'keys']], 'hardened + pacing': [['mouse'], ['mouse', 'scroll'], ['mouse', 'scroll', 'keys'], ['pacing'], ['mouse', 'pacing'], ['mouse', 'keys', 'pacing'], ['scroll', 'keys', 'pacing']]}
+skip (status not ok): Forums_002_20261209-110411.json
+skip (status not ok): Forums_005_20261209-110826.json
+skip (status not ok): Shopping_001_20261209-105126.json
+skip (status not ok): Shopping_005_20261209-105629.json
+skip (status not ok): Shopping_002_20261209-092859.json
+skip (status not ok): Shopping_005_20261209-093026.json
+skip (status not ok): Forums_003_20261209-095815.json
+skip (status not ok): Forums_004_20261209-100200.json
+skip (status not ok): Forums_004_20261209-100343.json
+skip (status not ok): Forums_005_20261209-100511.json
+skip (status not ok): Forums_005_20261209-100639.json
+skip (status not ok): Forums_009_20261209-101335.json
+skip (status not ok): Shopping_001_20261209-093446.json
+skip (status not ok): Shopping_001_20261209-093530.json
+skip (status not ok): Shopping_001_20261209-101917.json
+skip (status not ok): Shopping_001_20261209-102000.json
+skip (status not ok): Shopping_005_20261209-113346.json
+skip (status not ok): Shopping_005_20261209-121715.json
+124 harness sessions: {('Forums', 'cdp', 'human', 'keys'): 11, ('Forums', 'cdp', 'llm', 'fill'): 10, ('Forums', 'cdp', 'llm', 'keys'): 10, ('Forums', 'os', 'human', 'keys'): 11, ('Forums', 'os', 'llm', 'fill'): 10, ('Forums', 'os', 'llm', 'keys'): 10, ('Shopping', 'cdp', 'human', 'keys'): 11, ('Shopping', 'cdp', 'llm', 'fill'): 10, ('Shopping', 'cdp', 'llm', 'keys'): 10, ('Shopping', 'os', 'human', 'keys'): 11, ('Shopping', 'os', 'llm', 'fill'): 10, ('Shopping', 'os', 'llm', 'keys'): 10}
+  seed 0: done (2s)
+  seed 1: done (3s)
+  seed 2: done (5s)
+  seed 3: done (6s)
+  seed 4: done (8s)
+  seed 5: done (9s)
+  seed 6: done (11s)
+  seed 7: done (12s)
+  seed 8: done (14s)
+  seed 9: done (15s)
+       model     task input pacing typing  n_sessions  n_seeds  median_score  det@5%FPR     ci95@5%FPR  det@1%FPR     ci95@1%FPR  med_gap_log_med  med_gap_cv  med_gap_think_band_frac
+       naive   Forums   cdp  human   keys          11       10         0.001      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.217       1.950                    0.006
+       naive   Forums   cdp    llm   fill          10       10         0.001      0.010 [0.000, 0.033]      0.000 [0.000, 0.000]            8.414       1.282                    0.500
+       naive   Forums   cdp    llm   keys          10       10         0.001      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.245       5.915                    0.012
+       naive   Forums    os  human   keys          11       10         0.002      0.009 [0.000, 0.030]      0.000 [0.000, 0.000]            5.172       2.089                    0.006
+       naive   Forums    os    llm   fill          10       10         0.002      0.160 [0.070, 0.250]      0.020 [0.000, 0.065]            8.442       1.282                    0.500
+       naive   Forums    os    llm   keys          10       10         0.002      0.110 [0.047, 0.173]      0.050 [0.012, 0.088]            5.215       5.934                    0.011
+       naive Shopping   cdp  human   keys          11       10         0.001      0.064 [0.032, 0.095]      0.009 [0.000, 0.030]            5.582       1.217                    0.235
+       naive Shopping   cdp    llm   fill          10       10         0.002      0.060 [0.023, 0.097]      0.010 [0.000, 0.033]            8.191       0.781                    0.750
+       naive Shopping   cdp    llm   keys          10       10         0.002      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.732       1.339                    0.368
+       naive Shopping    os  human   keys          11       10         0.002      0.027 [0.000, 0.071]      0.000 [0.000, 0.000]            5.581       1.191                    0.176
+       naive Shopping    os    llm   fill          10       10         0.002      0.130 [0.062, 0.198]      0.020 [0.000, 0.065]            8.188       0.783                    0.750
+       naive Shopping    os    llm   keys          10       10         0.002      0.150 [0.073, 0.227]      0.020 [0.000, 0.065]            5.734       1.341                    0.361
+    hardened   Forums   cdp  human   keys          11       10         0.001      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.217       1.950                    0.006
+    hardened   Forums   cdp    llm   fill          10       10         0.999      1.000 [1.000, 1.000]      1.000 [1.000, 1.000]            8.414       1.282                    0.500
+    hardened   Forums   cdp    llm   keys          10       10         0.002      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.245       5.915                    0.012
+    hardened   Forums    os  human   keys          11       10         0.002      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.172       2.089                    0.006
+    hardened   Forums    os    llm   fill          10       10         0.999      1.000 [1.000, 1.000]      1.000 [1.000, 1.000]            8.442       1.282                    0.500
+    hardened   Forums    os    llm   keys          10       10         0.003      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.215       5.934                    0.011
+    hardened Shopping   cdp  human   keys          11       10         0.004      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.582       1.217                    0.235
+    hardened Shopping   cdp    llm   fill          10       10         0.996      1.000 [1.000, 1.000]      0.950 [0.837, 1.000]            8.191       0.781                    0.750
+    hardened Shopping   cdp    llm   keys          10       10         0.436      0.650 [0.532, 0.768]      0.070 [0.000, 0.146]            5.732       1.339                    0.368
+    hardened Shopping    os  human   keys          11       10         0.005      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.581       1.191                    0.176
+    hardened Shopping    os    llm   fill          10       10         0.997      1.000 [1.000, 1.000]      0.990 [0.967, 1.000]            8.188       0.783                    0.750
+    hardened Shopping    os    llm   keys          10       10         0.455      0.640 [0.527, 0.753]      0.130 [0.013, 0.247]            5.734       1.341                    0.361
+pacing-aware   Forums   cdp  human   keys          11       10         0.818      0.873 [0.722, 1.000]      0.109 [0.000, 0.259]            5.217       1.950                    0.006
+pacing-aware   Forums   cdp    llm   fill          10       10         1.000      1.000 [1.000, 1.000]      1.000 [1.000, 1.000]            8.414       1.282                    0.500
+pacing-aware   Forums   cdp    llm   keys          10       10         0.787      0.910 [0.730, 1.000]      0.070 [0.000, 0.166]            5.245       5.915                    0.012
+pacing-aware   Forums    os  human   keys          11       10         0.122      0.018 [0.000, 0.059]      0.000 [0.000, 0.000]            5.172       2.089                    0.006
+pacing-aware   Forums    os    llm   fill          10       10         0.999      1.000 [1.000, 1.000]      1.000 [1.000, 1.000]            8.442       1.282                    0.500
+pacing-aware   Forums    os    llm   keys          10       10         0.135      0.030 [0.000, 0.078]      0.000 [0.000, 0.000]            5.215       5.934                    0.011
+pacing-aware Shopping   cdp  human   keys          11       10         0.921      1.000 [1.000, 1.000]      0.555 [0.388, 0.721]            5.582       1.217                    0.235
+pacing-aware Shopping   cdp    llm   fill          10       10         1.000      1.000 [1.000, 1.000]      1.000 [1.000, 1.000]            8.191       0.781                    0.750
+pacing-aware Shopping   cdp    llm   keys          10       10         0.988      1.000 [1.000, 1.000]      0.820 [0.639, 1.000]            5.732       1.339                    0.368
+pacing-aware Shopping    os  human   keys          11       10         0.191      0.018 [0.000, 0.046]      0.000 [0.000, 0.000]            5.581       1.191                    0.176
+pacing-aware Shopping    os    llm   fill          10       10         0.999      1.000 [1.000, 1.000]      0.990 [0.967, 1.000]            8.188       0.783                    0.750
+pacing-aware Shopping    os    llm   keys          10       10         0.559      0.500 [0.353, 0.647]      0.050 [0.012, 0.088]            5.734       1.341                    0.361
+  sanity seed 0: done (10s)
+  sanity seed 1: done (19s)
+  sanity seed 2: done (28s)
+  sanity seed 3: done (37s)
+  sanity seed 4: done (47s)
+  sanity seed 5: done (56s)
+  sanity seed 6: done (65s)
+  sanity seed 7: done (75s)
+  sanity seed 8: done (84s)
+  sanity seed 9: done (93s)
+Sanity, held-out FP-Agent agents (mean over agents, then seeds):
+             det@5%FPR                 det@1%FPR                
+                  mean      <lambda_0>      mean      <lambda_0>
+model                                                           
+hardened         0.999  [0.999, 1.000]     0.978  [0.962, 0.995]
+naive            1.000  [1.000, 1.000]     1.000  [0.999, 1.000]
+pacing-aware     1.000  [1.000, 1.000]     1.000  [0.999, 1.000]
+                             det@5%FPR  det@1%FPR
+model        held_out_agent                      
+hardened     Atlas Agent         1.000      0.952
+             Browser Use         0.999      0.999
+             ChatGPT Agent       0.996      0.919
+             Claude              1.000      1.000
+             Comet               1.000      0.988
+             Manus               1.000      0.996
+             Skyvern             1.000      0.995
+naive        Atlas Agent         1.000      0.999
+             Browser Use         1.000      1.000
+             ChatGPT Agent       1.000      1.000
+             Claude              1.000      1.000
+             Comet               1.000      1.000
+             Manus               1.000      1.000
+             Skyvern             1.000      0.999
+pacing-aware Atlas Agent         1.000      1.000
+             Browser Use         0.999      0.999
+             ChatGPT Agent       1.000      1.000
+             Claude              1.000      1.000
+             Comet               1.000      1.000
+             Manus               1.000      0.998
+             Skyvern             1.000      1.000
+wrote results\detection_rates.csv, results\detector_scores.csv, results\harness_features.csv

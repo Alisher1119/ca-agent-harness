@@ -36,6 +36,8 @@ def main():
     ap.add_argument("--pacings", nargs="+", default=["human", "llm"])
     ap.add_argument("--typing", choices=["keys", "fill"], default="keys")
     ap.add_argument("--trials", type=int, default=10)
+    ap.add_argument("--seed-input", choices=sorted(INPUT_ID), default=None,
+                    help="use the seeds of this input path (e.g. --input os --seed-input cdp = matched to CDP runs)")
     ap.add_argument("--out", default="recordings/cdp_v1")
     ap.add_argument("--port", type=int, default=8765)
     a = ap.parse_args()
@@ -50,7 +52,7 @@ def main():
             for trial in range(1, a.trials + 1):
                 if done_ok(out, label, TASKS[task].TASK_NAME, trial):
                     continue
-                seed = 100000 * TASK_ID[task] + 10000 * PACING_ID[pacing] + 100 * INPUT_ID[a.input] + trial
+                seed = 100000 * TASK_ID[task] + 10000 * PACING_ID[pacing] + 100 * INPUT_ID[a.seed_input or a.input] + trial
                 for attempt in (1, 2):
                     t0 = time.time()
                     try:

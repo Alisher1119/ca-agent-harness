@@ -1,0 +1,154 @@
+notebook code loaded: 84 features, N_SEEDS=10, training augmentation: {'hardened': [['mouse'], ['mouse', 'scroll'], ['mouse', 'scroll', 'keys']], 'hardened + pacing': [['mouse'], ['mouse', 'scroll'], ['mouse', 'scroll', 'keys'], ['pacing'], ['mouse', 'pacing'], ['mouse', 'keys', 'pacing'], ['scroll', 'keys', 'pacing']]}
+skip (status not ok): Forums_002_20261209-110411.json
+skip (status not ok): Forums_005_20261209-110826.json
+skip (status not ok): Shopping_001_20261209-105126.json
+skip (status not ok): Shopping_005_20261209-105629.json
+skip (status not ok): Shopping_002_20261209-092859.json
+skip (status not ok): Shopping_005_20261209-093026.json
+skip (status not ok): Forums_003_20261209-095815.json
+skip (status not ok): Forums_004_20261209-100200.json
+skip (status not ok): Forums_004_20261209-100343.json
+skip (status not ok): Forums_005_20261209-100511.json
+skip (status not ok): Forums_005_20261209-100639.json
+skip (status not ok): Forums_009_20261209-101335.json
+skip (status not ok): Shopping_001_20261209-093446.json
+skip (status not ok): Shopping_001_20261209-093530.json
+skip (status not ok): Shopping_001_20261209-101917.json
+skip (status not ok): Shopping_001_20261209-102000.json
+64 harness sessions: {('Forums', 'cdp', 'human', 'keys'): 11, ('Forums', 'cdp', 'llm', 'fill'): 10, ('Forums', 'cdp', 'llm', 'keys'): 10, ('Forums', 'os', 'human', 'keys'): 1, ('Shopping', 'cdp', 'human', 'keys'): 11, ('Shopping', 'cdp', 'llm', 'fill'): 10, ('Shopping', 'cdp', 'llm', 'keys'): 10, ('Shopping', 'os', 'human', 'keys'): 1}
+  seed 0: done (1s)
+  seed 1: done (3s)
+  seed 2: done (5s)
+  seed 3: done (6s)
+  seed 4: done (8s)
+  seed 5: done (9s)
+  seed 6: done (11s)
+  seed 7: done (12s)
+  seed 8: done (14s)
+  seed 9: done (15s)
+       model     task input pacing typing  n_sessions  n_seeds  median_score  det@5%FPR     ci95@5%FPR  det@1%FPR     ci95@1%FPR  med_gap_log_med  med_gap_cv  med_gap_think_band_frac
+       naive   Forums   cdp  human   keys          11       10         0.001      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.217       1.950                    0.006
+       naive   Forums   cdp    llm   fill          10       10         0.001      0.010 [0.000, 0.033]      0.000 [0.000, 0.000]            8.414       1.282                    0.500
+       naive   Forums   cdp    llm   keys          10       10         0.001      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.245       5.915                    0.012
+       naive   Forums    os  human   keys           1       10         0.004      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.200       2.891                    0.017
+       naive Shopping   cdp  human   keys          11       10         0.001      0.064 [0.032, 0.095]      0.009 [0.000, 0.030]            5.582       1.217                    0.235
+       naive Shopping   cdp    llm   fill          10       10         0.002      0.060 [0.023, 0.097]      0.010 [0.000, 0.033]            8.191       0.781                    0.750
+       naive Shopping   cdp    llm   keys          10       10         0.002      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.732       1.339                    0.368
+       naive Shopping    os  human   keys           1       10         0.001      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.606       1.213                    0.158
+    hardened   Forums   cdp  human   keys          11       10         0.001      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.217       1.950                    0.006
+    hardened   Forums   cdp    llm   fill          10       10         0.999      1.000 [1.000, 1.000]      1.000 [1.000, 1.000]            8.414       1.282                    0.500
+    hardened   Forums   cdp    llm   keys          10       10         0.002      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.245       5.915                    0.012
+    hardened   Forums    os  human   keys           1       10         0.002      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.200       2.891                    0.017
+    hardened Shopping   cdp  human   keys          11       10         0.004      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.582       1.217                    0.235
+    hardened Shopping   cdp    llm   fill          10       10         0.996      1.000 [1.000, 1.000]      0.950 [0.837, 1.000]            8.191       0.781                    0.750
+    hardened Shopping   cdp    llm   keys          10       10         0.436      0.650 [0.532, 0.768]      0.070 [0.000, 0.146]            5.732       1.339                    0.368
+    hardened Shopping    os  human   keys           1       10         0.002      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.606       1.213                    0.158
+pacing-aware   Forums   cdp  human   keys          11       10         0.818      0.873 [0.722, 1.000]      0.109 [0.000, 0.259]            5.217       1.950                    0.006
+pacing-aware   Forums   cdp    llm   fill          10       10         1.000      1.000 [1.000, 1.000]      1.000 [1.000, 1.000]            8.414       1.282                    0.500
+pacing-aware   Forums   cdp    llm   keys          10       10         0.787      0.910 [0.730, 1.000]      0.070 [0.000, 0.166]            5.245       5.915                    0.012
+pacing-aware   Forums    os  human   keys           1       10         0.259      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.200       2.891                    0.017
+pacing-aware Shopping   cdp  human   keys          11       10         0.921      1.000 [1.000, 1.000]      0.555 [0.388, 0.721]            5.582       1.217                    0.235
+pacing-aware Shopping   cdp    llm   fill          10       10         1.000      1.000 [1.000, 1.000]      1.000 [1.000, 1.000]            8.191       0.781                    0.750
+pacing-aware Shopping   cdp    llm   keys          10       10         0.988      1.000 [1.000, 1.000]      0.820 [0.639, 1.000]            5.732       1.339                    0.368
+pacing-aware Shopping    os  human   keys           1       10         0.255      0.000 [0.000, 0.000]      0.000 [0.000, 0.000]            5.606       1.213                    0.158
+  sanity seed 0: done (9s)
+  sanity seed 1: done (18s)
+  sanity seed 2: done (27s)
+  sanity seed 3: done (36s)
+  sanity seed 4: done (45s)
+  sanity seed 5: done (55s)
+  sanity seed 6: done (64s)
+  sanity seed 7: done (74s)
+  sanity seed 8: done (84s)
+  sanity seed 9: done (93s)
+Sanity, held-out FP-Agent agents (mean over agents, then seeds):
+             det@5%FPR                 det@1%FPR                
+                  mean      <lambda_0>      mean      <lambda_0>
+model                                                           
+hardened         0.999  [0.999, 1.000]     0.978  [0.962, 0.995]
+naive            1.000  [1.000, 1.000]     1.000  [0.999, 1.000]
+pacing-aware     1.000  [1.000, 1.000]     1.000  [0.999, 1.000]
+                             det@5%FPR  det@1%FPR
+model        held_out_agent                      
+hardened     Atlas Agent         1.000      0.952
+             Browser Use         0.999      0.999
+             ChatGPT Agent       0.996      0.919
+             Claude              1.000      1.000
+             Comet               1.000      0.988
+             Manus               1.000      0.996
+             Skyvern             1.000      0.995
+naive        Atlas Agent         1.000      0.999
+             Browser Use         1.000      1.000
+             ChatGPT Agent       1.000      1.000
+             Claude              1.000      1.000
+             Comet               1.000      1.000
+             Manus               1.000      1.000
+             Skyvern             1.000      0.999
+pacing-aware Atlas Agent         1.000      1.000
+             Browser Use         0.999      0.999
+             ChatGPT Agent       1.000      1.000
+             Claude              1.000      1.000
+             Comet               1.000      1.000
+             Manus               1.000      0.998
+             Skyvern             1.000      1.000
+wrote results\detection_rates.csv, results\detector_scores.csv, results\harness_features.csv
+20 matched pairs: {'Forums': 10, 'Shopping': 10}
+  seed 0: done (1s)
+  seed 1: done (3s)
+  seed 2: done (4s)
+  seed 3: done (6s)
+  seed 4: done (7s)
+  seed 5: done (8s)
+  seed 6: done (10s)
+  seed 7: done (11s)
+  seed 8: done (13s)
+  seed 9: done (14s)
+       model     task typing                         swap  n_pairs  det@5%FPR     ci95@5%FPR  det@1%FPR     ci95@1%FPR
+       naive   Forums   fill                  as recorded       10       0.01 [0.000, 0.033]       0.00 [0.000, 0.000]
+       naive   Forums   fill          pacing from partner       10       0.01 [0.000, 0.033]       0.00 [0.000, 0.000]
+       naive   Forums   fill        keyboard from partner       10       0.01 [0.000, 0.033]       0.00 [0.000, 0.000]
+       naive   Forums   fill pacing+keyboard from partner       10       0.01 [0.000, 0.033]       0.00 [0.000, 0.000]
+       naive   Forums   keys                  as recorded       10       0.00 [0.000, 0.000]       0.00 [0.000, 0.000]
+       naive   Forums   keys          pacing from partner       10       0.00 [0.000, 0.000]       0.00 [0.000, 0.000]
+       naive   Forums   keys        keyboard from partner       10       0.01 [0.000, 0.033]       0.00 [0.000, 0.000]
+       naive   Forums   keys pacing+keyboard from partner       10       0.01 [0.000, 0.033]       0.00 [0.000, 0.000]
+       naive Shopping   fill                  as recorded       10       0.06 [0.023, 0.097]       0.01 [0.000, 0.033]
+       naive Shopping   fill          pacing from partner       10       0.07 [0.035, 0.105]       0.01 [0.000, 0.033]
+       naive Shopping   fill        keyboard from partner       10       0.06 [0.023, 0.097]       0.01 [0.000, 0.033]
+       naive Shopping   fill pacing+keyboard from partner       10       0.07 [0.035, 0.105]       0.01 [0.000, 0.033]
+       naive Shopping   keys                  as recorded       10       0.00 [0.000, 0.000]       0.00 [0.000, 0.000]
+       naive Shopping   keys          pacing from partner       10       0.00 [0.000, 0.000]       0.00 [0.000, 0.000]
+       naive Shopping   keys        keyboard from partner       10       0.01 [0.000, 0.033]       0.00 [0.000, 0.000]
+       naive Shopping   keys pacing+keyboard from partner       10       0.01 [0.000, 0.033]       0.00 [0.000, 0.000]
+    hardened   Forums   fill                  as recorded       10       1.00 [1.000, 1.000]       1.00 [1.000, 1.000]
+    hardened   Forums   fill          pacing from partner       10       0.97 [0.902, 1.000]       0.30 [0.000, 0.646]
+    hardened   Forums   fill        keyboard from partner       10       1.00 [1.000, 1.000]       1.00 [1.000, 1.000]
+    hardened   Forums   fill pacing+keyboard from partner       10       0.00 [0.000, 0.000]       0.00 [0.000, 0.000]
+    hardened   Forums   keys                  as recorded       10       0.00 [0.000, 0.000]       0.00 [0.000, 0.000]
+    hardened   Forums   keys          pacing from partner       10       1.00 [1.000, 1.000]       1.00 [1.000, 1.000]
+    hardened   Forums   keys        keyboard from partner       10       0.96 [0.870, 1.000]       0.30 [0.000, 0.646]
+    hardened   Forums   keys pacing+keyboard from partner       10       1.00 [1.000, 1.000]       1.00 [1.000, 1.000]
+    hardened Shopping   fill                  as recorded       10       1.00 [1.000, 1.000]       0.95 [0.837, 1.000]
+    hardened Shopping   fill          pacing from partner       10       1.00 [1.000, 1.000]       0.62 [0.295, 0.945]
+    hardened Shopping   fill        keyboard from partner       10       1.00 [1.000, 1.000]       0.85 [0.661, 1.000]
+    hardened Shopping   fill pacing+keyboard from partner       10       0.54 [0.422, 0.658]       0.05 [0.000, 0.101]
+    hardened Shopping   keys                  as recorded       10       0.65 [0.532, 0.768]       0.07 [0.000, 0.146]
+    hardened Shopping   keys          pacing from partner       10       1.00 [1.000, 1.000]       0.92 [0.782, 1.000]
+    hardened Shopping   keys        keyboard from partner       10       1.00 [1.000, 1.000]       0.70 [0.414, 0.986]
+    hardened Shopping   keys pacing+keyboard from partner       10       1.00 [1.000, 1.000]       0.99 [0.967, 1.000]
+pacing-aware   Forums   fill                  as recorded       10       1.00 [1.000, 1.000]       1.00 [1.000, 1.000]
+pacing-aware   Forums   fill          pacing from partner       10       1.00 [1.000, 1.000]       0.96 [0.870, 1.000]
+pacing-aware   Forums   fill        keyboard from partner       10       1.00 [1.000, 1.000]       1.00 [1.000, 1.000]
+pacing-aware   Forums   fill pacing+keyboard from partner       10       0.92 [0.795, 1.000]       0.11 [0.000, 0.243]
+pacing-aware   Forums   keys                  as recorded       10       0.91 [0.730, 1.000]       0.07 [0.000, 0.166]
+pacing-aware   Forums   keys          pacing from partner       10       1.00 [1.000, 1.000]       1.00 [1.000, 1.000]
+pacing-aware   Forums   keys        keyboard from partner       10       1.00 [1.000, 1.000]       0.98 [0.935, 1.000]
+pacing-aware   Forums   keys pacing+keyboard from partner       10       1.00 [1.000, 1.000]       1.00 [1.000, 1.000]
+pacing-aware Shopping   fill                  as recorded       10       1.00 [1.000, 1.000]       1.00 [1.000, 1.000]
+pacing-aware Shopping   fill          pacing from partner       10       1.00 [1.000, 1.000]       1.00 [1.000, 1.000]
+pacing-aware Shopping   fill        keyboard from partner       10       1.00 [1.000, 1.000]       1.00 [1.000, 1.000]
+pacing-aware Shopping   fill pacing+keyboard from partner       10       1.00 [1.000, 1.000]       0.78 [0.590, 0.970]
+pacing-aware Shopping   keys                  as recorded       10       1.00 [1.000, 1.000]       0.82 [0.639, 1.000]
+pacing-aware Shopping   keys          pacing from partner       10       1.00 [1.000, 1.000]       1.00 [1.000, 1.000]
+pacing-aware Shopping   keys        keyboard from partner       10       1.00 [1.000, 1.000]       1.00 [1.000, 1.000]
+pacing-aware Shopping   keys pacing+keyboard from partner       10       1.00 [1.000, 1.000]       1.00 [1.000, 1.000]

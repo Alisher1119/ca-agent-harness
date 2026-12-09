@@ -1,4 +1,4 @@
-"""Score harness recordings with the continuous-auth naive and hardened (substitution-augmented) detectors.
+"""Score harness recordings with the continuous-auth naive, hardened and pacing-aware detectors.
 
 Detectors are built with the notebook's OWN code (make_xgb, GROUPS, ATTACKS, transplant; read from
 agent_detection_experiments.ipynb at run time, never edited) and the same protocol as its section 8:
@@ -7,6 +7,8 @@ agent_detection_experiments.ipynb at run time, never edited) and the same protoc
       split FP-Agent humans 70/30 by user (GroupShuffleSplit(random_state=seed)) -> Htr, Hte
       naive    = make_xgb on Htr + all FP-Agent agents
       hardened = same + training agents with mouse / mouse+scroll / mouse+scroll+keys transplanted from Htr
+      pacing-aware = section 15's "hardened + pacing": TRAIN_AUG adds pacing; mouse+pacing;
+                 mouse+keys+pacing; scroll+keys+pacing (7 group sets; read from the notebook)
       threshold = quantile of held-out human (Hte) scores at 1 - FPR   (FPR = 5% and 1%)
       detection rate of a cell = share of its harness sessions scoring >= threshold
 
@@ -37,7 +39,33 @@ from check_features import exec_defs, load_notebook_code  # noqa: E402
 FPRS = (0.05, 0.01)
 CELL = ["task", "input", "pacing", "typing"]
 PACING_FEATS = ["mf_gap_log_med", "mf_gap_cv", "mf_gap_think_band_frac"]
-SECTION8_CELL, HELPERS_CELL, CONFIG_CELL = 29, 14, 3
+SECTION8_CELL, HELPERS_CELL, CONFIG_CELL, PACING_CELL = 29, 14, 3, 45
+MODEL_ORDER = {"naive": 0, "hardened": 1, "pacing-aware": 2}
+TRAIN_AUG_NAMES = {"hardened": "hardened", "hardened + pacing": "pacing-aware"}  # notebook name -> ours
+
+
+def load_detector_code(ca_root: Path):
+    """Notebook functions + settings: feature code, make_xgb, GROUPS/transplant (s8), TRAIN_AUG (s15)."""
+    g = load_notebook_code(ca_root)
+    cells = json.loads((ca_root / "agent_detection_experiments.ipynb").read_text(encoding="utf-8"))["cells"]
+    exec_defs("".join(cells[CONFIG_CELL]["source"]), g)          # N_SEEDS, RANDOM_STATE, ...
+    exec_defs("".join(cells[HELPERS_CELL]["source"]), g)         # make_xgb, ...
+    full = pd.read_csv(ca_root / "results" / "features_full.csv")
+    g["FP_COLS"] = [c for c in full if c.startswith("fp_")]
+    g["MF_COLS"] = [c for c in full if c.startswith("mf_")]
+    exec_section8_defs("".join(cells[SECTION8_CELL]["source"]), g)
+    exec_section8_defs("".join(cells[PACING_CELL]["source"]), g)  # PACING_ATTACKS, TRAIN_AUG
+    assert set(g["TRAIN_AUG"]) == set(TRAIN_AUG_NAMES), g["TRAIN_AUG"].keys()
+    return g, full
+
+
+def build_models(g, Htr, Atr, rng):
+    """naive + one model per notebook TRAIN_AUG entry, transplants drawn in the notebook's order (s15)."""
+    make_xgb, transplant, cols = g["make_xgb"], g["transplant"], g["ALL_COLS"]
+    sets = {"naive": pd.concat([Htr, Atr])}
+    for name, groups in g["TRAIN_AUG"].items():
+        sets[TRAIN_AUG_NAMES[name]] = pd.concat([Htr, Atr] + [transplant(Atr, Htr, grp, rng) for grp in groups])
+    return {k: make_xgb(tr.is_agent.values).fit(tr[cols].to_numpy(float), tr.is_agent.values) for k, tr in sets.items()}
 
 
 def exec_section8_defs(src: str, g: dict) -> None:
@@ -75,10 +103,11 @@ def ci95(x):
     return max(0.0, x.mean() - h), min(1.0, x.mean() + h)
 
 
-def sanity(full, hum, make_xgb, transplant, ATTACKS, ALL_COLS, n_seeds, out):
+def sanity(g, full, hum, n_seeds, out):
     """Positive control: same models, thresholds and seeds, but one FP-Agent agent held out of training and
-    scored (section-8 leave-one-agent-out, no transplant). Should reproduce ~100% detection."""
+    scored (leave-one-agent-out, no transplant). Should reproduce ~100% detection."""
     from sklearn.model_selection import GroupShuffleSplit
+    cols_all = g["ALL_COLS"]
     rows, t0 = [], time.time()
     names = sorted(full.loc[full.is_agent == 1, "label"].unique())
     for seed in range(n_seeds):
@@ -87,14 +116,9 @@ def sanity(full, hum, make_xgb, transplant, ATTACKS, ALL_COLS, n_seeds, out):
         Htr, Hte = hum.iloc[i], hum.iloc[j]
         for held in names:
             Atr, Ate = full[(full.is_agent == 1) & (full.label != held)], full[full.label == held]
-            tr = pd.concat([Htr, Atr])
-            m_naive = make_xgb(tr.is_agent.values).fit(tr[ALL_COLS].to_numpy(float), tr.is_agent.values)
-            aug = [transplant(Atr, Htr, grp, rng) for k, grp in ATTACKS.items() if k not in ("none", "everything")]
-            tr2 = pd.concat([Htr, Atr] + aug)
-            m_hard = make_xgb(tr2.is_agent.values).fit(tr2[ALL_COLS].to_numpy(float), tr2.is_agent.values)
-            for name, m in [("naive", m_naive), ("hardened", m_hard)]:
-                sh = m.predict_proba(Hte[ALL_COLS].to_numpy(float))[:, 1]
-                sa = m.predict_proba(Ate[ALL_COLS].to_numpy(float))[:, 1]
+            for name, m in build_models(g, Htr, Atr, rng).items():
+                sh = m.predict_proba(Hte[cols_all].to_numpy(float))[:, 1]
+                sa = m.predict_proba(Ate[cols_all].to_numpy(float))[:, 1]
                 rows.append(dict(model=name, seed=seed, held_out_agent=held, n=len(sa),
                                  **{f"det@{int(f * 100)}%FPR": float((sa >= np.quantile(sh, 1 - f)).mean()) for f in FPRS}))
         print(f"  sanity seed {seed}: done ({time.time() - t0:.0f}s)", flush=True)
@@ -122,18 +146,11 @@ def main():
     ca_root = Path(a.ca_root)
 
     # ---- notebook code
-    g = load_notebook_code(ca_root)
-    cells = json.loads((ca_root / "agent_detection_experiments.ipynb").read_text(encoding="utf-8"))["cells"]
-    exec_defs("".join(cells[CONFIG_CELL]["source"]), g)          # N_SEEDS, RANDOM_STATE, TARGET_FPR, ...
-    exec_defs("".join(cells[HELPERS_CELL]["source"]), g)         # make_xgb, ...
-    full = pd.read_csv(ca_root / "results" / "features_full.csv")
-    g["FP_COLS"] = [c for c in full if c.startswith("fp_")]
-    g["MF_COLS"] = [c for c in full if c.startswith("mf_")]
-    exec_section8_defs("".join(cells[SECTION8_CELL]["source"]), g)
-    make_xgb, transplant, ATTACKS, ALL_COLS = g["make_xgb"], g["transplant"], g["ATTACKS"], g["ALL_COLS"]
+    g, full = load_detector_code(ca_root)
+    ALL_COLS = g["ALL_COLS"]
     n_seeds = a.seeds or g["N_SEEDS"]
     print(f"notebook code loaded: {len(ALL_COLS)} features, N_SEEDS={n_seeds}, "
-          f"augmentation attacks={[k for k in ATTACKS if k not in ('none', 'everything')]}")
+          f"training augmentation: {g['TRAIN_AUG']}")
 
     # ---- harness sessions -> features (notebook's load_sessions + build_features)
     files, meta = session_files(a.files)
@@ -160,12 +177,7 @@ def main():
         rng = np.random.default_rng(seed)
         i, j = next(GroupShuffleSplit(1, test_size=0.3, random_state=seed).split(hum, groups=hum.user))
         Htr, Hte = hum.iloc[i], hum.iloc[j]
-        tr = pd.concat([Htr, agents])
-        m_naive = make_xgb(tr.is_agent.values).fit(tr[ALL_COLS].to_numpy(float), tr.is_agent.values)
-        aug = [transplant(agents, Htr, grp, rng) for k, grp in ATTACKS.items() if k not in ("none", "everything")]
-        tr2 = pd.concat([Htr, agents] + aug)
-        m_hard = make_xgb(tr2.is_agent.values).fit(tr2[ALL_COLS].to_numpy(float), tr2.is_agent.values)
-        for name, m in [("naive", m_naive), ("hardened", m_hard)]:
+        for name, m in build_models(g, Htr, agents, rng).items():
             sh = m.predict_proba(Hte[ALL_COLS].to_numpy(float))[:, 1]
             thr = {fpr: float(np.quantile(sh, 1 - fpr)) for fpr in FPRS}
             sa = m.predict_proba(XH)[:, 1]
@@ -194,12 +206,12 @@ def main():
             row[f"ci95@{int(f * 100)}%FPR"] = f"[{lo:.3f}, {hi:.3f}]"
         row.update({f"med_{c[3:]}": round(float(pmed.loc[key[1:], c]), 3) for c in PACING_FEATS})
         rates.append(row)
-    R = pd.DataFrame(rates).sort_values(["model"] + CELL, key=lambda c: c.map({"naive": 0, "hardened": 1}).fillna(c) if c.name == "model" else c)
+    R = pd.DataFrame(rates).sort_values(["model"] + CELL, key=lambda c: c.map(MODEL_ORDER).fillna(c) if c.name == "model" else c)
     R.to_csv(out / "detection_rates.csv", index=False)
     pd.set_option("display.width", 220)
     print(R.to_string(index=False))
     if a.sanity:
-        sanity(full, hum, make_xgb, transplant, ATTACKS, ALL_COLS, n_seeds, out)
+        sanity(g, full, hum, n_seeds, out)
     print(f"wrote {out / 'detection_rates.csv'}, {out / 'detector_scores.csv'}, {out / 'harness_features.csv'}")
 
 

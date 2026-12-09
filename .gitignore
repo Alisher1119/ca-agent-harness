@@ -6,3 +6,4 @@ recordings/*
 !recordings/sample/
 !recordings/cdp_v1/
 !recordings/cdp_fill_v1/
+!recordings/os_v1/
