@@ -1,0 +1,13 @@
+model,task,input,pacing,n_sessions,n_seeds,median_score,det@5%FPR,ci95@5%FPR,det@1%FPR,ci95@1%FPR
+naive,Forums,cdp,human,11,10,0.001,0.0,"[0.000, 0.000]",0.0,"[0.000, 0.000]"
+naive,Forums,cdp,llm,10,10,0.001,0.0,"[0.000, 0.000]",0.0,"[0.000, 0.000]"
+naive,Forums,os,human,1,10,0.004,0.0,"[0.000, 0.000]",0.0,"[0.000, 0.000]"
+naive,Shopping,cdp,human,11,10,0.001,0.064,"[0.032, 0.095]",0.009,"[0.000, 0.030]"
+naive,Shopping,cdp,llm,10,10,0.002,0.0,"[0.000, 0.000]",0.0,"[0.000, 0.000]"
+naive,Shopping,os,human,1,10,0.001,0.0,"[0.000, 0.000]",0.0,"[0.000, 0.000]"
+hardened,Forums,cdp,human,11,10,0.001,0.0,"[0.000, 0.000]",0.0,"[0.000, 0.000]"
+hardened,Forums,cdp,llm,10,10,0.002,0.0,"[0.000, 0.000]",0.0,"[0.000, 0.000]"
+hardened,Forums,os,human,1,10,0.002,0.0,"[0.000, 0.000]",0.0,"[0.000, 0.000]"
+hardened,Shopping,cdp,human,11,10,0.004,0.0,"[0.000, 0.000]",0.0,"[0.000, 0.000]"
+hardened,Shopping,cdp,llm,10,10,0.436,0.65,"[0.532, 0.768]",0.07,"[0.000, 0.146]"
+hardened,Shopping,os,human,1,10,0.002,0.0,"[0.000, 0.000]",0.0,"[0.000, 0.000]"

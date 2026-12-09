@@ -41,69 +41,75 @@ def record(task: str, inp: str, pacing: str, trial: int, seed: int, label: str |
     label = label or f"HL-{inp.upper()}-{pacing}"
     httpd, _ = serve(port, site, out) if site else serve(port, out_dir=out)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
-    base = f"http://127.0.0.1:{port}/{VERSION}"
-    x, y, w, h = window
-    result = None
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(channel="chrome", headless=False,
-                                     args=[f"--window-position={x},{y}", f"--window-size={w},{h}"])
-        ctx = browser.new_context(viewport=None)
-        page = ctx.new_page()
-        page.goto(base + mod.START)
-        page.wait_for_load_state("load"); page.wait_for_selector("#content > *", timeout=15000)
-        backend, smap, cal, guard = None, None, None, None
-        if inp != "manual":  # count real (non-injected) mouse/keyboard input: it would contaminate the session
-            from .input_os import ForeignInputGuard
-            guard = ForeignInputGuard().start()
-        if inp == "os":
-            from .input_os import OSInput, focus_window
-            backend = OSInput(window_marker=TITLE)
-            backend.guard = guard
-            if not focus_window(TITLE):
-                raise Abort("could not bring the browser window to the front")
-            smap = ScreenMap(page, backend)
-            cal = smap.calibrate()
-        elif inp == "cdp":
-            backend = CDPInput(page)
-        # task name as FP-Agent stores it; for humans the 2nd token is the user id (see load_sessions)
-        task_name = mod.TASK_NAME + (f" {user}" if user else "")
-        info = dict(label=label, task=task_name, trial=trial, input=inp, pacing=pacing, seed=seed,
-                    harness_task=task, start_url=mod.START, browser=browser.version, os=platform.platform(),
-                    window=list(window), calibration_err=cal,
-                    motor_params=vars(hz.MotorParams()), key_params={k: v for k, v in vars(hz.KeyParams()).items() if k != "neighbours"},
-                    pacing_preset=hz.PACING.get(pacing))
-        time.sleep(0.8)                      # let calibration events flush before the session starts
-        if guard:
-            guard.reset()
-        _post(port, "/__harness/begin", info)
-        page.goto(base + mod.START)          # fresh page = fresh performance.now(), as an agent opening the URL
-        page.wait_for_load_state("load"); page.wait_for_selector("#content > *", timeout=15000)
-        status, err, log = "ok", None, []
-        try:
-            if inp == "manual":
-                input(f"Do the '{task}' task in the browser window, then press Enter here... ")
-            else:
-                d = Driver(page, backend, pacing=pacing, seed=seed, screen_map=smap)
-                d.place_cursor()
-                t0 = time.time()
-                mod.run(d)
-                log = d.log
-                print(f"  task done in {time.time() - t0:.1f}s")
-        except Exception as e:  # keep what was recorded, mark it
-            status, err = "aborted", f"{type(e).__name__}: {e}"
-            traceback.print_exc()
-        page.wait_for_timeout(1200)          # recorder flushes every 500 ms
-        foreign = dict(mouse=guard.mouse, keys=guard.keys) if guard else None
-        if guard:
-            guard.stop()
-            if guard.count and status == "ok":
-                status = "contaminated"      # a person touched mouse/keyboard: do not use as agent data
-        result = _post(port, "/__harness/end", dict(status=status, error=err, actions=log, foreign_input=foreign))
-        result["status"] = status
-        if backend:
-            backend.close()
-        ctx.close(); browser.close()
-    httpd.shutdown()
+    try:
+        base = f"http://127.0.0.1:{port}/{VERSION}"
+        x, y, w, h = window
+        result = None
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(channel="chrome", headless=False,
+                                         args=[f"--window-position={x},{y}", f"--window-size={w},{h}"])
+            ctx = browser.new_context(viewport=None)
+            page = ctx.new_page()
+            page.goto(base + mod.START)
+            page.wait_for_load_state("load"); page.wait_for_selector("#content > *", timeout=15000)
+            backend, smap, cal, guard = None, None, None, None
+            if inp != "manual":  # count real (non-injected) mouse/keyboard input: it would contaminate the session
+                from .input_os import ForeignInputGuard
+                guard = ForeignInputGuard(marker=TITLE).start()
+            if inp == "os":
+                from .input_os import OSInput, focus_window
+                backend = OSInput(window_marker=TITLE)
+                backend.guard = guard
+                if not focus_window(TITLE):
+                    raise Abort("could not bring the browser window to the front")
+                smap = ScreenMap(page, backend)
+                cal = smap.calibrate()
+            elif inp == "cdp":
+                backend = CDPInput(page)
+            # task name as FP-Agent stores it; for humans the 2nd token is the user id (see load_sessions)
+            task_name = mod.TASK_NAME + (f" {user}" if user else "")
+            info = dict(label=label, task=task_name, trial=trial, input=inp, pacing=pacing, seed=seed,
+                        harness_task=task, start_url=mod.START, browser=browser.version, os=platform.platform(),
+                        window=list(window), calibration_err=cal,
+                        motor_params=vars(hz.MotorParams()), key_params={k: v for k, v in vars(hz.KeyParams()).items() if k != "neighbours"},
+                        pacing_preset=hz.PACING.get(pacing))
+            time.sleep(0.8)                      # let calibration events flush before the session starts
+            if guard:
+                guard.reset()
+            _post(port, "/__harness/begin", info)
+            page.goto(base + mod.START)          # fresh page = fresh performance.now(), as an agent opening the URL
+            page.wait_for_load_state("load"); page.wait_for_selector("#content > *", timeout=15000)
+            status, err, log = "ok", None, []
+            try:
+                if inp == "manual":
+                    input(f"Do the '{task}' task in the browser window, then press Enter here... ")
+                else:
+                    d = Driver(page, backend, pacing=pacing, seed=seed, screen_map=smap)
+                    d.place_cursor()
+                    t0 = time.time()
+                    mod.run(d)
+                    log = d.log
+                    print(f"  task done in {time.time() - t0:.1f}s")
+            except Exception as e:  # keep what was recorded, mark it
+                status, err = "aborted", f"{type(e).__name__}: {e}"
+                traceback.print_exc()
+            page.wait_for_timeout(1200)          # recorder flushes every 500 ms
+            foreign = dict(mouse=guard.mouse, keys=guard.keys, on_browser=guard.on_target) if guard else None
+            if guard:
+                guard.stop()
+                # OS input: any real input contaminates (it shares the cursor). CDP input: only real input that
+                # reached the browser window (pointer over it, or keys while it had focus) does.
+                touched = guard.count if inp == "os" else guard.on_target
+                if touched and status == "ok":
+                    status = "contaminated"      # a person's input may be in the recording: not agent data
+            result = _post(port, "/__harness/end", dict(status=status, error=err, actions=log, foreign_input=foreign))
+            result["status"] = status
+            if backend:
+                backend.close()
+            ctx.close(); browser.close()
+
+    finally:  # always free the port, also when the browser or page load failed
+        httpd.shutdown(); httpd.server_close()
     return result
 
 

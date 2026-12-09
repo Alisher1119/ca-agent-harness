@@ -1,0 +1,136 @@
+{
+  "label": "HL-CDP-llm",
+  "task": "Shopping",
+  "trial": 10,
+  "input": "cdp",
+  "pacing": "llm",
+  "seed": 120110,
+  "harness_task": "shop",
+  "start_url": "/shop",
+  "browser": "158.0.8127.108",
+  "os": "Windows-11-10.0.26300-SP0",
+  "window": [
+    60,
+    40,
+    1280,
+    900
+  ],
+  "calibration_err": null,
+  "motor_params": {
+    "fitts_a": 0.1,
+    "fitts_b": 0.13,
+    "mt_sigma": 0.15,
+    "report_hz": 125.0,
+    "report_jitter": 0.15,
+    "curvature_sd": 0.06,
+    "endpoint_sd": 0.045,
+    "endpoint_perp_sd": 0.02,
+    "undershoot_bias": -0.03,
+    "tremor_px": 0.35,
+    "p_extra_correction": 0.25
+  },
+  "key_params": {
+    "hold_med": 0.095,
+    "hold_sigma": 0.3,
+    "ik_med": 0.165,
+    "ik_sigma": 0.45,
+    "word_pause_med": 0.12,
+    "p_typo": 0.03
+  },
+  "pacing_preset": [
+    5.0,
+    0.5
+  ],
+  "status": "ok",
+  "error": null,
+  "actions": [
+    [
+      "think",
+      5.011
+    ],
+    [
+      "click",
+      "search box",
+      0
+    ],
+    [
+      "think",
+      1.841
+    ],
+    [
+      "type",
+      9
+    ],
+    [
+      "think",
+      1.444
+    ],
+    [
+      "think",
+      6.474
+    ],
+    [
+      "click",
+      "#price-select",
+      0
+    ],
+    [
+      "choose",
+      "#price-select",
+      "0-50"
+    ],
+    [
+      "think",
+      6.5
+    ],
+    [
+      "click",
+      "add to cart #1",
+      0
+    ],
+    [
+      "think",
+      2.971
+    ],
+    [
+      "click",
+      "add to cart #2",
+      1
+    ],
+    [
+      "think",
+      5.494
+    ],
+    [
+      "click",
+      "add to cart #3",
+      2
+    ],
+    [
+      "think",
+      4.498
+    ],
+    [
+      "click",
+      "cart",
+      0
+    ],
+    [
+      "think",
+      5.73
+    ]
+  ],
+  "foreign_input": {
+    "mouse": 0,
+    "keys": 0,
+    "on_browser": 0
+  },
+  "n_batches": 28,
+  "n_event_frames": 483,
+  "other_posts": {
+    "/end": 1,
+    "/fp": 2
+  },
+  "wall_begin": 1796791388.6201854,
+  "wall_end": 1796791438.913525
+}

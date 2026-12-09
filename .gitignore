@@ -4,3 +4,4 @@ __pycache__/
 .env
 recordings/*
 !recordings/sample/
+!recordings/cdp_v1/

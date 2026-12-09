@@ -1,0 +1,121 @@
+{
+  "label": "HL-CDP-llm",
+  "task": "Forums",
+  "trial": 8,
+  "input": "cdp",
+  "pacing": "llm",
+  "seed": 220108,
+  "harness_task": "forums",
+  "start_url": "/forums",
+  "browser": "158.0.8127.108",
+  "os": "Windows-11-10.0.26300-SP0",
+  "window": [
+    60,
+    40,
+    1280,
+    900
+  ],
+  "calibration_err": null,
+  "motor_params": {
+    "fitts_a": 0.1,
+    "fitts_b": 0.13,
+    "mt_sigma": 0.15,
+    "report_hz": 125.0,
+    "report_jitter": 0.15,
+    "curvature_sd": 0.06,
+    "endpoint_sd": 0.045,
+    "endpoint_perp_sd": 0.02,
+    "undershoot_bias": -0.03,
+    "tremor_px": 0.35,
+    "p_extra_correction": 0.25
+  },
+  "key_params": {
+    "hold_med": 0.095,
+    "hold_sigma": 0.3,
+    "ik_med": 0.165,
+    "ik_sigma": 0.45,
+    "word_pause_med": 0.12,
+    "p_typo": 0.03
+  },
+  "pacing_preset": [
+    5.0,
+    0.5
+  ],
+  "status": "ok",
+  "error": null,
+  "actions": [
+    [
+      "think",
+      5.504
+    ],
+    [
+      "click",
+      "thread link",
+      0
+    ],
+    [
+      "think",
+      11.355
+    ],
+    [
+      "think",
+      10.701
+    ],
+    [
+      "think",
+      5.505
+    ],
+    [
+      "think",
+      3.364
+    ],
+    [
+      "think",
+      2.987
+    ],
+    [
+      "click",
+      "reply button",
+      0
+    ],
+    [
+      "think",
+      6.703
+    ],
+    [
+      "click",
+      "reply box",
+      0
+    ],
+    [
+      "type",
+      157
+    ],
+    [
+      "think",
+      6.257
+    ],
+    [
+      "click",
+      "post reply",
+      0
+    ],
+    [
+      "think",
+      7.075
+    ]
+  ],
+  "foreign_input": {
+    "mouse": 0,
+    "keys": 0,
+    "on_browser": 0
+  },
+  "n_batches": 82,
+  "n_event_frames": 761,
+  "other_posts": {
+    "/end": 1,
+    "/fp": 2
+  },
+  "wall_begin": 1796793002.905652,
+  "wall_end": 1796793103.3311617
+}

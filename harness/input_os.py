@@ -99,10 +99,15 @@ class ForeignInputGuard:
     class _KBLL(ctypes.Structure):
         _fields_ = [("vk", wt.DWORD), ("scan", wt.DWORD), ("flags", wt.DWORD), ("time", wt.DWORD), ("extra", ULONG_PTR)]
 
-    def __init__(self):
+    def __init__(self, marker: str | None = None):
+        """marker: title text of the harness browser window. Foreign events that reach that window
+        (pointer over it, or keys while it has focus) are also counted in `on_target`."""
         import threading
+        set_dpi_aware()
+        self.marker = marker
         self.mouse = 0
         self.keys = 0
+        self.on_target = 0
         self._tid = None
         self._ready = threading.Event()
         self._thread = threading.Thread(target=self._loop, daemon=True)
@@ -112,7 +117,14 @@ class ForeignInputGuard:
         return self.mouse + self.keys
 
     def reset(self):
-        self.mouse = self.keys = 0
+        self.mouse = self.keys = self.on_target = 0
+
+    def _title_at(self, pt) -> str:
+        h = user32.GetAncestor(user32.WindowFromPoint(pt), 2)  # GA_ROOT
+        n = user32.GetWindowTextLengthW(h)
+        buf = ctypes.create_unicode_buffer(n + 1)
+        user32.GetWindowTextW(h, buf, n + 1)
+        return buf.value
 
     def start(self):
         self._thread.start()
@@ -127,15 +139,25 @@ class ForeignInputGuard:
         user32.CallNextHookEx.restype = LRESULT
         user32.SetWindowsHookExW.argtypes = [ctypes.c_int, HOOKPROC, wt.HINSTANCE, wt.DWORD]
         user32.SetWindowsHookExW.restype = wt.HHOOK
+        user32.WindowFromPoint.argtypes = [wt.POINT]
+        user32.WindowFromPoint.restype = wt.HWND
+        user32.GetAncestor.argtypes = [wt.HWND, ctypes.c_uint]
+        user32.GetAncestor.restype = wt.HWND
 
         def on_mouse(code, wp, lp):
-            if code == 0 and not (ctypes.cast(lp, ctypes.POINTER(self._MSLL))[0].flags & 0x1):
-                self.mouse += 1
+            if code == 0:
+                ev = ctypes.cast(lp, ctypes.POINTER(self._MSLL))[0]
+                if not ev.flags & 0x1:
+                    self.mouse += 1
+                    if self.marker and self.marker in self._title_at(ev.pt):
+                        self.on_target += 1
             return user32.CallNextHookEx(None, code, wp, lp)
 
         def on_key(code, wp, lp):
             if code == 0 and not (ctypes.cast(lp, ctypes.POINTER(self._KBLL))[0].flags & 0x10):
                 self.keys += 1
+                if self.marker and self.marker in foreground_title():
+                    self.on_target += 1
             return user32.CallNextHookEx(None, code, wp, lp)
 
         self._procs = (HOOKPROC(on_mouse), HOOKPROC(on_key))  # keep references alive
