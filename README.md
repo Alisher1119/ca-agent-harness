@@ -77,11 +77,49 @@ results**, only a check that the pipeline works. What they show so far:
 - Click/key holds (80–115 ms) and inter-key times (150–190 ms) are close to the FP-Agent human medians by
   design (default parameters, not fitted).
 
+## LLM agents (`harness/llm_agent.py`, `recordings/llm_v1/`, 2026-12-16)
+A real LLM drives the browser. Each step reads the page through Playwright (read-only: numbered visible interactive
+elements plus up to 5,000 characters of text), the model returns one JSON action (click / type / press / select /
+scroll / wait / done), and the Driver performs it with human-like mouse paths and key-by-key typing. The pause between
+actions is the model's own inference time (`--pacing none`, no added waits).
+
+```powershell
+# one session; backends: api (Claude API, key from E:\research\.shared\.env), ollama (local), claude (Claude Code CLI, needs /login)
+E:\research\.shared\venv\Scripts\python.exe -m harness.run --task shop --input cdp --pacing none --agent llm --backend ollama --model gemma3:12b
+# resumable batch, then detectors and task success
+E:\research\.shared\venv\Scripts\python.exe scripts\batch_llm.py --backends api:claude-opus-5-5 ollama:gemma3:12b ollama:qwen3:14b --tasks shop forums --trials 10 --input cdp --out recordings/llm_v1
+E:\research\.shared\venv\Scripts\python.exe scripts\score_detectors.py "recordings/llm_v1/*/*_[0-9][0-9][0-9]_*[0-9].json" --out results/llm_v1
+E:\research\.shared\venv\Scripts\python.exe scripts\llm_task_success.py --rec recordings/llm_v1 --out results/llm_v1
+```
+
+Batch `llm_v1`: 3 agents × {Shopping, Forums} × 10 trials, CDP input, all 60 sessions clean. Task success
+(`results/llm_v1/task_success.csv`; Shopping = ≥3 items in the cart and the cart open, Forums = the reply posted):
+
+| Agent | Shopping | Forums | Median step latency |
+|---|---|---|---|
+| Claude Opus 5.5 (API, effort low) | 10/10 | 10/10 | 2.2–2.5 s |
+| gemma3:12b (Ollama) | 9/10 | 10/10 | 6.9–7.1 s |
+| qwen3:14b (Ollama) | 0/10 (loops) | 0/10 (reply not posted) | 3.8–3.9 s |
+
+Share of sessions flagged, 10 seeds, threshold at 5% false alarms on held-out FP-Agent humans
+(`results/llm_v1/detection_rates.csv`, 95% CI over seeds there):
+
+| Detector | Opus Shop | Opus Forums | gemma Shop | gemma Forums | qwen Shop | qwen Forums |
+|---|---|---|---|---|---|---|
+| naive (FP-Agent agents vs humans) | 0% | 0% | 0% | 0% | 0% | 2% |
+| hardened (mouse/scroll/keys substitution) | 30% | 0% | 31% | 0% | 35% | 0% |
+| pacing-aware (substitution incl. pacing) | 100% | 100% | 100% | 99% | 31% | 100% |
+
+At 1% false alarms the pacing-aware detector flags 90% / 96% (Opus), 80% / 37% (gemma), 2% / 80% (qwen).
+The naive and hardened detectors miss real LLM agents that move the mouse and type key by key; the pacing-aware one
+catches them mostly through their inference-time pauses. qwen Shopping is the exception: its many failed, repeated
+steps give more irregular gaps (`mf_gap_cv` 2.1 vs 1.2–1.3). 10 sessions per cell, one machine, one site.
+
 ## Calibration / to do
 - Model parameters are documented defaults, not fitted. Next: fit them (and the `human`/`llm` pacing presets)
   to FP-Agent human sessions, keeping the held-out humans for testing.
 - `flights` task (date picker, multi-step form).
-- LLM computer-use agent (Claude screenshot → action loop) with its actions run through this humanizer, plus an
-  un-humanized control. Uses API credits: needs the PI's OK before any run.
+- LLM agents: done for text observation (`llm_v1`, above). Still open: screenshot-based computer-use loop, an
+  un-humanized control, OS input, and the Claude Code CLI backend (needs `/login`).
 - Same-machine human control sessions (`--input manual`), so humans and agents share recorder, browser and OS.
 - Scale: 3 tasks × 2 input paths × 3 pacing modes × 10 trials. OS runs need the PC unattended (or a VM).

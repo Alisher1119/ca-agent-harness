@@ -1,0 +1,197 @@
+{
+  "label": "LLM-CDP-ollama-gemma3-12b",
+  "task": "Forums",
+  "trial": 8,
+  "input": "cdp",
+  "pacing": "none",
+  "typing": "keys",
+  "seed": 701108,
+  "harness_task": "forums",
+  "start_url": "/forums",
+  "browser": "158.0.8127.108",
+  "os": "Windows-11-10.0.26300-SP0",
+  "window": [
+    60,
+    40,
+    1280,
+    900
+  ],
+  "calibration_err": null,
+  "motor_params": {
+    "fitts_a": 0.1,
+    "fitts_b": 0.13,
+    "mt_sigma": 0.15,
+    "report_hz": 125.0,
+    "report_jitter": 0.15,
+    "curvature_sd": 0.06,
+    "endpoint_sd": 0.045,
+    "endpoint_perp_sd": 0.02,
+    "undershoot_bias": -0.03,
+    "tremor_px": 0.35,
+    "p_extra_correction": 0.25
+  },
+  "key_params": {
+    "hold_med": 0.095,
+    "hold_sigma": 0.3,
+    "ik_med": 0.165,
+    "ik_sigma": 0.45,
+    "word_pause_med": 0.12,
+    "p_typo": 0.03
+  },
+  "pacing_preset": [
+    0.05,
+    0.3
+  ],
+  "agent": "llm",
+  "llm_backend": "ollama:gemma3:12b",
+  "status": "ok",
+  "error": null,
+  "actions": [
+    [
+      "click",
+      "llm#6",
+      6
+    ],
+    [
+      "click",
+      "llm#7",
+      7
+    ],
+    [
+      "click",
+      "llm#9",
+      9
+    ],
+    [
+      "type",
+      366
+    ],
+    [
+      "click",
+      "llm#10",
+      10
+    ]
+  ],
+  "foreign_input": {
+    "mouse": 0,
+    "keys": 0,
+    "on_browser": 0
+  },
+  "llm": {
+    "backend": "ollama:gemma3:12b",
+    "goal": "Open the forum thread 'Which AI chatbot do you prefer - Claude, ChatGPT, or others?', read the post and its replies, then write a short summary of the discussion (2-3 sentences, in your own words) as a reply to the top-level post and post it.",
+    "done": true,
+    "n_steps": 6,
+    "errors": 0,
+    "outcome": {
+      "replies": 5,
+      "thread_open": true
+    },
+    "steps": [
+      {
+        "step": 0,
+        "latency": 3.93,
+        "usage": {
+          "in": 771,
+          "out": 45
+        },
+        "path": "/harness001/forums",
+        "thought": "I need to click on the forum thread to read it.",
+        "action": "click",
+        "id": 6,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 1,
+        "latency": 3.9,
+        "usage": {
+          "in": 798,
+          "out": 49
+        },
+        "path": "/harness001/forums/thread-1",
+        "thought": "I need to read the replies to understand the discussion before summarizing it.",
+        "action": "scroll",
+        "id": -1,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": "down"
+      },
+      {
+        "step": 2,
+        "latency": 6.95,
+        "usage": {
+          "in": 1011,
+          "out": 48
+        },
+        "path": "/harness001/forums/thread-1",
+        "thought": "I need to reply to the original post with a summary of the discussion.",
+        "action": "click",
+        "id": 7,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 3,
+        "latency": 10.56,
+        "usage": {
+          "in": 1124,
+          "out": 113
+        },
+        "path": "/harness001/forums/thread-1",
+        "thought": "Now I need to type a summary of the discussion into the reply textarea.",
+        "action": "type",
+        "id": 9,
+        "text": "The forum thread discusses preferences for AI chatbots, with Claude and ChatGPT being the most popular choices. Users appreciate Claude's nuanced conversations, coding capabilities, and natural responses, while ChatGPT is favored for quick answers and its plugin ecosystem. Gemini is also mentioned as a strong contender, particularly for research and fact-checking.",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 4,
+        "latency": 7.87,
+        "usage": {
+          "in": 1213,
+          "out": 46
+        },
+        "path": "/harness001/forums/thread-1",
+        "thought": "The reply is complete, so I should post it.",
+        "action": "click",
+        "id": 10,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 5,
+        "latency": 6.93,
+        "usage": {
+          "in": 1221,
+          "out": 47
+        },
+        "path": "/harness001/forums/thread-1",
+        "thought": "The task is complete; I have posted the summary to the forum.",
+        "action": "done",
+        "id": -1,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      }
+    ]
+  },
+  "n_batches": 181,
+  "n_event_frames": 1434,
+  "other_posts": {
+    "/fp": 2,
+    "/end": 1
+  },
+  "wall_begin": 1797362460.8349724,
+  "wall_end": 1797362593.0096097
+}

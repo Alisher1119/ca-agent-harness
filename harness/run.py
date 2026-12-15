@@ -37,8 +37,10 @@ def _post(port, path, obj=None):
 
 def record(task: str, inp: str, pacing: str, trial: int, seed: int, label: str | None, port: int,
            out: Path, site: Path | None, window=(60, 40, 1280, 900), user: str | None = None,
-           typing: str = "keys"):
+           typing: str = "keys", agent: str = "script", llm_backend=None):
     mod = TASKS[task]
+    if agent == "llm":
+        label = label or f"LLM-{inp.upper()}-{llm_backend.name.replace(':', '-').replace('/', '-')}"
     label = label or f"HL-{inp.upper()}-{pacing}"
     httpd, _ = serve(port, site, out) if site else serve(port, out_dir=out)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
@@ -73,14 +75,15 @@ def record(task: str, inp: str, pacing: str, trial: int, seed: int, label: str |
                         harness_task=task, start_url=mod.START, browser=browser.version, os=platform.platform(),
                         window=list(window), calibration_err=cal,
                         motor_params=vars(hz.MotorParams()), key_params={k: v for k, v in vars(hz.KeyParams()).items() if k != "neighbours"},
-                        pacing_preset=hz.PACING.get(pacing))
+                        pacing_preset=hz.PACING.get(pacing), agent=agent,
+                        llm_backend=llm_backend.name if llm_backend else None)
             time.sleep(0.8)                      # let calibration events flush before the session starts
             if guard:
                 guard.reset()
             _post(port, "/__harness/begin", info)
             page.goto(base + mod.START)          # fresh page = fresh performance.now(), as an agent opening the URL
             page.wait_for_load_state("load"); page.wait_for_selector("#content > *", timeout=15000)
-            status, err, log = "ok", None, []
+            status, err, log, llm = "ok", None, [], None
             try:
                 if inp == "manual":
                     input(f"Do the '{task}' task in the browser window, then press Enter here... ")
@@ -88,7 +91,12 @@ def record(task: str, inp: str, pacing: str, trial: int, seed: int, label: str |
                     d = Driver(page, backend, pacing=pacing, seed=seed, screen_map=smap, typing=typing)
                     d.place_cursor()
                     t0 = time.time()
-                    mod.run(d)
+                    if agent == "llm":
+                        from . import llm_agent
+                        llm = llm_agent.run(d, task, llm_backend)
+                        print(f"  llm: done={llm['done']} steps={llm['n_steps']} errors={llm['errors']} outcome={llm['outcome']}")
+                    else:
+                        mod.run(d)
                     log = d.log
                     print(f"  task done in {time.time() - t0:.1f}s")
             except Exception as e:  # keep what was recorded, mark it
@@ -103,7 +111,8 @@ def record(task: str, inp: str, pacing: str, trial: int, seed: int, label: str |
                 touched = guard.count if inp == "os" else guard.on_target
                 if touched and status == "ok":
                     status = "contaminated"      # a person's input may be in the recording: not agent data
-            result = _post(port, "/__harness/end", dict(status=status, error=err, actions=log, foreign_input=foreign))
+            result = _post(port, "/__harness/end", dict(status=status, error=err, actions=log, foreign_input=foreign,
+                                                        llm=llm))
             result["status"] = status
             if backend:
                 backend.close()
@@ -121,6 +130,10 @@ def main():
     ap.add_argument("--pacing", choices=sorted(hz.PACING), default="human")
     ap.add_argument("--typing", choices=["keys", "fill"], default="keys",
                     help="fill: text fields set at once without keystrokes, as FP-Agent agents do")
+    ap.add_argument("--agent", choices=["script", "llm"], default="script",
+                    help="llm: a language model chooses every action (see harness/llm_agent.py)")
+    ap.add_argument("--backend", choices=["ollama", "claude", "api"], default="ollama", help="llm agent backend")
+    ap.add_argument("--model", default=None, help="llm model (ollama tag, claude alias, or API model id)")
     ap.add_argument("--trials", type=int, default=1)
     ap.add_argument("--first-trial", type=int, default=1)
     ap.add_argument("--seed", type=int, default=0, help="seed of the first trial; trial k uses seed+k")
@@ -130,10 +143,15 @@ def main():
     ap.add_argument("--out", default="recordings")
     ap.add_argument("--site", default=None, help="honey_site folder (default: the continuous-auth fp-agent clone)")
     a = ap.parse_args()
+    backend = None
+    if a.agent == "llm":
+        from .llm_agent import make_backend
+        backend = make_backend(a.backend, a.model)
     for k in range(a.trials):
         trial = a.first_trial + k
         r = record(a.task, a.input, a.pacing, trial, a.seed + k, a.label, a.port, Path(a.out),
-                   Path(a.site) if a.site else None, user=a.user, typing=a.typing)
+                   Path(a.site) if a.site else None, user=a.user, typing=a.typing,
+                   agent=a.agent, llm_backend=backend)
         print(f"trial {trial}: {r}")
         if r and r.get("ok") is False:
             break

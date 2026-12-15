@@ -1,0 +1,929 @@
+{
+  "label": "LLM-CDP-ollama-qwen3-14b",
+  "task": "Shopping",
+  "trial": 8,
+  "input": "cdp",
+  "pacing": "none",
+  "typing": "keys",
+  "seed": 600108,
+  "harness_task": "shop",
+  "start_url": "/shop",
+  "browser": "158.0.8127.108",
+  "os": "Windows-11-10.0.26300-SP0",
+  "window": [
+    60,
+    40,
+    1280,
+    900
+  ],
+  "calibration_err": null,
+  "motor_params": {
+    "fitts_a": 0.1,
+    "fitts_b": 0.13,
+    "mt_sigma": 0.15,
+    "report_hz": 125.0,
+    "report_jitter": 0.15,
+    "curvature_sd": 0.06,
+    "endpoint_sd": 0.045,
+    "endpoint_perp_sd": 0.02,
+    "undershoot_bias": -0.03,
+    "tremor_px": 0.35,
+    "p_extra_correction": 0.25
+  },
+  "key_params": {
+    "hold_med": 0.095,
+    "hold_sigma": 0.3,
+    "ik_med": 0.165,
+    "ik_sigma": 0.45,
+    "word_pause_med": 0.12,
+    "p_typo": 0.03
+  },
+  "pacing_preset": [
+    0.05,
+    0.3
+  ],
+  "agent": "llm",
+  "llm_backend": "ollama:qwen3:14b",
+  "status": "ok",
+  "error": null,
+  "actions": [
+    [
+      "click",
+      "llm#6",
+      6
+    ],
+    [
+      "type",
+      9
+    ],
+    [
+      "click",
+      "llm#7",
+      7
+    ],
+    [
+      "click",
+      "llm#5",
+      5
+    ],
+    [
+      "click",
+      "llm#4",
+      4
+    ],
+    [
+      "click",
+      "llm#4",
+      4
+    ],
+    [
+      "click",
+      "llm#4",
+      4
+    ],
+    [
+      "click",
+      "llm#4",
+      4
+    ],
+    [
+      "click",
+      "llm#5",
+      5
+    ],
+    [
+      "click",
+      "llm#5",
+      5
+    ],
+    [
+      "click",
+      "llm#4",
+      4
+    ],
+    [
+      "click",
+      "llm#4",
+      4
+    ],
+    [
+      "click",
+      "llm#6",
+      6
+    ],
+    [
+      "type",
+      9
+    ],
+    [
+      "click",
+      "llm#7",
+      7
+    ],
+    [
+      "click",
+      "llm#5",
+      5
+    ],
+    [
+      "click",
+      "llm#5",
+      5
+    ],
+    [
+      "click",
+      "llm#5",
+      5
+    ],
+    [
+      "click",
+      "llm#5",
+      5
+    ],
+    [
+      "click",
+      "llm#5",
+      5
+    ],
+    [
+      "click",
+      "llm#4",
+      4
+    ],
+    [
+      "click",
+      "llm#4",
+      4
+    ],
+    [
+      "click",
+      "llm#6",
+      6
+    ],
+    [
+      "type",
+      9
+    ],
+    [
+      "click",
+      "llm#7",
+      7
+    ],
+    [
+      "click",
+      "llm#5",
+      5
+    ],
+    [
+      "click",
+      "llm#4",
+      4
+    ],
+    [
+      "click",
+      "llm#4",
+      4
+    ],
+    [
+      "click",
+      "llm#5",
+      5
+    ],
+    [
+      "click",
+      "llm#6",
+      6
+    ],
+    [
+      "type",
+      9
+    ],
+    [
+      "click",
+      "llm#6",
+      6
+    ],
+    [
+      "click",
+      "llm#4",
+      4
+    ],
+    [
+      "click",
+      "llm#5",
+      5
+    ],
+    [
+      "click",
+      "llm#6",
+      6
+    ],
+    [
+      "type",
+      9
+    ],
+    [
+      "click",
+      "llm#6",
+      6
+    ],
+    [
+      "click",
+      "llm#4",
+      4
+    ],
+    [
+      "click",
+      "llm#5",
+      5
+    ],
+    [
+      "click",
+      "llm#6",
+      6
+    ],
+    [
+      "type",
+      9
+    ],
+    [
+      "click",
+      "llm#5",
+      5
+    ],
+    [
+      "click",
+      "llm#5",
+      5
+    ]
+  ],
+  "foreign_input": {
+    "mouse": 0,
+    "keys": 0,
+    "on_browser": 0
+  },
+  "llm": {
+    "backend": "ollama:qwen3:14b",
+    "goal": "Search the shop for keyboards, set the price filter to under $50, add the first three results to the cart, then open the cart and look at the cost breakdown.",
+    "done": false,
+    "n_steps": 40,
+    "errors": 3,
+    "outcome": {
+      "cart_items": 0,
+      "cart_open": false
+    },
+    "steps": [
+      {
+        "step": 0,
+        "latency": 3.91,
+        "usage": {
+          "in": 572,
+          "out": 46
+        },
+        "path": "/harness001/shop",
+        "thought": "I need to start by searching for keyboards.",
+        "action": "type",
+        "id": 6,
+        "text": "keyboards",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 1,
+        "latency": 3.78,
+        "usage": {
+          "in": 585,
+          "out": 43
+        },
+        "path": "/harness001/shop",
+        "thought": "Click the search button to perform the search.",
+        "action": "click",
+        "id": 7,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 2,
+        "latency": 3.73,
+        "usage": {
+          "in": 593,
+          "out": 44
+        },
+        "path": "/harness001/shop",
+        "thought": "Set the price filter to under $50.",
+        "action": "click",
+        "id": 5,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 3,
+        "latency": 3.82,
+        "usage": {
+          "in": 1505,
+          "out": 46
+        },
+        "path": "/harness001/sort",
+        "thought": "Set the price filter to under $50",
+        "action": "select",
+        "id": 13,
+        "text": "",
+        "key": "",
+        "value": "0-50",
+        "direction": "",
+        "action_error": "TimeoutError: Locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"a[href], button, input:not([type=hidden]), textarea, select, [role=button]\").nth(13)\n"
+      },
+      {
+        "step": 4,
+        "latency": 4.35,
+        "usage": {
+          "in": 615,
+          "out": 48
+        },
+        "path": "/harness001/sort",
+        "thought": "Click on the 'Shop' link to navigate to the shop page.",
+        "action": "click",
+        "id": 4,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 5,
+        "latency": 3.81,
+        "usage": {
+          "in": 622,
+          "out": 47
+        },
+        "path": "/harness001/shop",
+        "thought": "Click on the 'Shop' link to access the shop page.",
+        "action": "click",
+        "id": 4,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 6,
+        "latency": 3.83,
+        "usage": {
+          "in": 628,
+          "out": 48
+        },
+        "path": "/harness001/shop",
+        "thought": "Click on the 'Shop' link to proceed to the shop page.",
+        "action": "click",
+        "id": 4,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 7,
+        "latency": 3.83,
+        "usage": {
+          "in": 636,
+          "out": 48
+        },
+        "path": "/harness001/shop",
+        "thought": "Click on the 'Shop' link to navigate to the shop page.",
+        "action": "click",
+        "id": 4,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 8,
+        "latency": 3.79,
+        "usage": {
+          "in": 644,
+          "out": 47
+        },
+        "path": "/harness001/shop",
+        "thought": "I need to set the price filter to under $50.",
+        "action": "click",
+        "id": 5,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 9,
+        "latency": 3.79,
+        "usage": {
+          "in": 653,
+          "out": 47
+        },
+        "path": "/harness001/sort",
+        "thought": "I need to set the price filter to under $50.",
+        "action": "click",
+        "id": 5,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 10,
+        "latency": 3.79,
+        "usage": {
+          "in": 663,
+          "out": 47
+        },
+        "path": "/harness001/sort",
+        "thought": "Click on the 'Shop' link to access the shop page.",
+        "action": "click",
+        "id": 4,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 11,
+        "latency": 3.83,
+        "usage": {
+          "in": 673,
+          "out": 48
+        },
+        "path": "/harness001/shop",
+        "thought": "Click on the 'Shop' link to navigate to the shop page.",
+        "action": "click",
+        "id": 4,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 12,
+        "latency": 3.91,
+        "usage": {
+          "in": 679,
+          "out": 52
+        },
+        "path": "/harness001/shop",
+        "thought": "I need to search for keyboards again as the previous attempt might have failed.",
+        "action": "type",
+        "id": 6,
+        "text": "keyboards",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 13,
+        "latency": 3.95,
+        "usage": {
+          "in": 709,
+          "out": 44
+        },
+        "path": "/harness001/shop",
+        "thought": "Click the search button to proceed with the search.",
+        "action": "click",
+        "id": 7,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 14,
+        "latency": 4.0,
+        "usage": {
+          "in": 709,
+          "out": 47
+        },
+        "path": "/harness001/shop",
+        "thought": "I need to set the price filter to under $50.",
+        "action": "click",
+        "id": 5,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 15,
+        "latency": 7.52,
+        "usage": {
+          "in": 1613,
+          "out": 46
+        },
+        "path": "/harness001/sort",
+        "thought": "Set the price filter to under $50",
+        "action": "select",
+        "id": 13,
+        "text": "",
+        "key": "",
+        "value": "0-50",
+        "direction": "",
+        "action_error": "TimeoutError: Locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"a[href], button, input:not([type=hidden]), textarea, select, [role=button]\").nth(13)\n"
+      },
+      {
+        "step": 16,
+        "latency": 7.56,
+        "usage": {
+          "in": 679,
+          "out": 48
+        },
+        "path": "/harness001/sort",
+        "thought": "Click on the 'Sort' element to proceed with sorting the products.",
+        "action": "click",
+        "id": 5,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 17,
+        "latency": 7.25,
+        "usage": {
+          "in": 679,
+          "out": 48
+        },
+        "path": "/harness001/sort",
+        "thought": "Click on the 'Sort' element to proceed with sorting the products.",
+        "action": "click",
+        "id": 5,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 18,
+        "latency": 7.17,
+        "usage": {
+          "in": 681,
+          "out": 48
+        },
+        "path": "/harness001/sort",
+        "thought": "Click on the 'Sort' option to proceed with sorting the products.",
+        "action": "click",
+        "id": 5,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 19,
+        "latency": 4.04,
+        "usage": {
+          "in": 679,
+          "out": 48
+        },
+        "path": "/harness001/sort",
+        "thought": "Click on the 'Sort' option to proceed with sorting the products.",
+        "action": "click",
+        "id": 5,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 20,
+        "latency": 3.88,
+        "usage": {
+          "in": 680,
+          "out": 46
+        },
+        "path": "/harness001/sort",
+        "thought": "Click on the 'Shop' link to access the shop.",
+        "action": "click",
+        "id": 4,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 21,
+        "latency": 3.9,
+        "usage": {
+          "in": 681,
+          "out": 48
+        },
+        "path": "/harness001/shop",
+        "thought": "Click on the 'Shop' link to navigate to the shop page.",
+        "action": "click",
+        "id": 4,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 22,
+        "latency": 7.16,
+        "usage": {
+          "in": 679,
+          "out": 46
+        },
+        "path": "/harness001/shop",
+        "thought": "I need to perform a search for keyboards.",
+        "action": "type",
+        "id": 6,
+        "text": "keyboards",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 23,
+        "latency": 3.88,
+        "usage": {
+          "in": 715,
+          "out": 47
+        },
+        "path": "/harness001/shop",
+        "thought": "Click the 'Search' button to perform the search for keyboards.",
+        "action": "click",
+        "id": 7,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 24,
+        "latency": 3.99,
+        "usage": {
+          "in": 715,
+          "out": 47
+        },
+        "path": "/harness001/shop",
+        "thought": "I need to set the price filter to under $50.",
+        "action": "click",
+        "id": 5,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 25,
+        "latency": 7.62,
+        "usage": {
+          "in": 1613,
+          "out": 50
+        },
+        "path": "/harness001/sort",
+        "thought": "Set the price filter to under $50",
+        "action": "select",
+        "id": 13,
+        "text": "0-50",
+        "key": "",
+        "value": "0-50",
+        "direction": "",
+        "action_error": "TimeoutError: Locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"a[href], button, input:not([type=hidden]), textarea, select, [role=button]\").nth(13)\n"
+      },
+      {
+        "step": 26,
+        "latency": 3.97,
+        "usage": {
+          "in": 717,
+          "out": 47
+        },
+        "path": "/harness001/sort",
+        "thought": "Click on the 'Shop' link to access the shop page.",
+        "action": "click",
+        "id": 4,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 27,
+        "latency": 3.89,
+        "usage": {
+          "in": 716,
+          "out": 48
+        },
+        "path": "/harness001/shop",
+        "thought": "Click on the 'Shop' link to navigate to the shop page.",
+        "action": "click",
+        "id": 4,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 28,
+        "latency": 7.06,
+        "usage": {
+          "in": 679,
+          "out": 47
+        },
+        "path": "/harness001/shop",
+        "thought": "I need to set the price filter to under $50.",
+        "action": "click",
+        "id": 5,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 29,
+        "latency": 7.08,
+        "usage": {
+          "in": 680,
+          "out": 52
+        },
+        "path": "/harness001/sort",
+        "thought": "I need to search for keyboards again as the previous attempt might have failed.",
+        "action": "type",
+        "id": 6,
+        "text": "keyboards",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 30,
+        "latency": 3.84,
+        "usage": {
+          "in": 687,
+          "out": 44
+        },
+        "path": "/harness001/sort",
+        "thought": "Click on the 'Save' button to proceed.",
+        "action": "click",
+        "id": 6,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 31,
+        "latency": 3.83,
+        "usage": {
+          "in": 687,
+          "out": 48
+        },
+        "path": "/harness001/sort",
+        "thought": "Click on the 'Shop' link to navigate to the shop page.",
+        "action": "click",
+        "id": 4,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 32,
+        "latency": 3.88,
+        "usage": {
+          "in": 686,
+          "out": 48
+        },
+        "path": "/harness001/shop",
+        "thought": "Click on the 'Sort' option to proceed with sorting the products.",
+        "action": "click",
+        "id": 5,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 33,
+        "latency": 3.9,
+        "usage": {
+          "in": 686,
+          "out": 50
+        },
+        "path": "/harness001/sort",
+        "thought": "I need to search for keyboards again as the previous attempt failed.",
+        "action": "type",
+        "id": 6,
+        "text": "keyboards",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 34,
+        "latency": 7.23,
+        "usage": {
+          "in": 692,
+          "out": 48
+        },
+        "path": "/harness001/sort",
+        "thought": "Click on the 'Save' button to save the current search settings.",
+        "action": "click",
+        "id": 6,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 35,
+        "latency": 3.99,
+        "usage": {
+          "in": 686,
+          "out": 48
+        },
+        "path": "/harness001/sort",
+        "thought": "Click on the 'Shop' link to navigate to the shop page.",
+        "action": "click",
+        "id": 4,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 36,
+        "latency": 7.14,
+        "usage": {
+          "in": 685,
+          "out": 48
+        },
+        "path": "/harness001/shop",
+        "thought": "Click on the 'Sort' button to proceed with filtering the results.",
+        "action": "click",
+        "id": 5,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 37,
+        "latency": 4.1,
+        "usage": {
+          "in": 686,
+          "out": 52
+        },
+        "path": "/harness001/sort",
+        "thought": "I need to search for keyboards again as the previous attempt might have failed.",
+        "action": "type",
+        "id": 6,
+        "text": "keyboards",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 38,
+        "latency": 3.99,
+        "usage": {
+          "in": 661,
+          "out": 45
+        },
+        "path": "/harness001/sort",
+        "thought": "Click on 'Sort' to set the price filter.",
+        "action": "click",
+        "id": 5,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 39,
+        "latency": 3.97,
+        "usage": {
+          "in": 661,
+          "out": 47
+        },
+        "path": "/harness001/sort",
+        "thought": "I need to set the price filter to under $50.",
+        "action": "click",
+        "id": 5,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      }
+    ]
+  },
+  "n_batches": 169,
+  "n_event_frames": 2135,
+  "other_posts": {
+    "/fp": 2,
+    "/end": 2
+  },
+  "wall_begin": 1797364871.6693115,
+  "wall_end": 1797365228.86724
+}

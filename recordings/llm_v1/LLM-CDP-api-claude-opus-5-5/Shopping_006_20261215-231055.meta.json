@@ -1,0 +1,281 @@
+{
+  "label": "LLM-CDP-api-claude-opus-5-5",
+  "task": "Shopping",
+  "trial": 6,
+  "input": "cdp",
+  "pacing": "none",
+  "typing": "keys",
+  "seed": 600106,
+  "harness_task": "shop",
+  "start_url": "/shop",
+  "browser": "158.0.8127.108",
+  "os": "Windows-11-10.0.26300-SP0",
+  "window": [
+    60,
+    40,
+    1280,
+    900
+  ],
+  "calibration_err": null,
+  "motor_params": {
+    "fitts_a": 0.1,
+    "fitts_b": 0.13,
+    "mt_sigma": 0.15,
+    "report_hz": 125.0,
+    "report_jitter": 0.15,
+    "curvature_sd": 0.06,
+    "endpoint_sd": 0.045,
+    "endpoint_perp_sd": 0.02,
+    "undershoot_bias": -0.03,
+    "tremor_px": 0.35,
+    "p_extra_correction": 0.25
+  },
+  "key_params": {
+    "hold_med": 0.095,
+    "hold_sigma": 0.3,
+    "ik_med": 0.165,
+    "ik_sigma": 0.45,
+    "word_pause_med": 0.12,
+    "p_typo": 0.03
+  },
+  "pacing_preset": [
+    0.05,
+    0.3
+  ],
+  "agent": "llm",
+  "llm_backend": "api:claude-opus-5-5",
+  "status": "ok",
+  "error": null,
+  "actions": [
+    [
+      "click",
+      "llm#6",
+      6
+    ],
+    [
+      "type",
+      9
+    ],
+    [
+      "click",
+      "llm#7",
+      7
+    ],
+    [
+      "click",
+      "select",
+      13
+    ],
+    [
+      "click",
+      "llm#14",
+      14
+    ],
+    [
+      "click",
+      "llm#15",
+      15
+    ],
+    [
+      "click",
+      "llm#16",
+      16
+    ],
+    [
+      "click",
+      "llm#37",
+      37
+    ],
+    [
+      "click",
+      "llm#46",
+      46
+    ]
+  ],
+  "foreign_input": {
+    "mouse": 0,
+    "keys": 0,
+    "on_browser": 0
+  },
+  "llm": {
+    "backend": "api:claude-opus-5-5",
+    "goal": "Search the shop for keyboards, set the price filter to under $50, add the first three results to the cart, then open the cart and look at the cost breakdown.",
+    "done": true,
+    "n_steps": 10,
+    "errors": 0,
+    "outcome": {
+      "cart_items": 3,
+      "cart_open": true
+    },
+    "steps": [
+      {
+        "step": 0,
+        "latency": 2.78,
+        "usage": {
+          "in": 1113,
+          "out": 54
+        },
+        "path": "/harness001/shop",
+        "thought": "Type 'keyboards' into the search box.",
+        "action": "type",
+        "id": 6,
+        "text": "keyboards",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 1,
+        "latency": 2.23,
+        "usage": {
+          "in": 1132,
+          "out": 49
+        },
+        "path": "/harness001/shop",
+        "thought": "Search text entered; click Search to submit.",
+        "action": "click",
+        "id": 7,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 2,
+        "latency": 2.14,
+        "usage": {
+          "in": 1143,
+          "out": 57
+        },
+        "path": "/harness001/shop",
+        "thought": "Search results haven't appeared yet; wait for page to load.",
+        "action": "wait",
+        "id": -1,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 3,
+        "latency": 2.1,
+        "usage": {
+          "in": 2437,
+          "out": 50
+        },
+        "path": "/harness001/shop",
+        "thought": "Set price filter to Under $50.",
+        "action": "select",
+        "id": 13,
+        "text": "",
+        "key": "",
+        "value": "0-50",
+        "direction": ""
+      },
+      {
+        "step": 4,
+        "latency": 1.97,
+        "usage": {
+          "in": 1965,
+          "out": 65
+        },
+        "path": "/harness001/shop",
+        "thought": "Filter applied; add the first result (Budget Membrane Keyboard) to the cart.",
+        "action": "click",
+        "id": 14,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 5,
+        "latency": 2.15,
+        "usage": {
+          "in": 1979,
+          "out": 45
+        },
+        "path": "/harness001/shop",
+        "thought": "First item added; add the second result.",
+        "action": "click",
+        "id": 15,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 6,
+        "latency": 3.15,
+        "usage": {
+          "in": 1994,
+          "out": 59
+        },
+        "path": "/harness001/shop",
+        "thought": "Two items added; add the third result (RGB Membrane Keyboard).",
+        "action": "click",
+        "id": 16,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 7,
+        "latency": 2.02,
+        "usage": {
+          "in": 2006,
+          "out": 53
+        },
+        "path": "/harness001/shop",
+        "thought": "Three items added (cart shows 3); open the cart.",
+        "action": "click",
+        "id": 37,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 8,
+        "latency": 2.2,
+        "usage": {
+          "in": 2020,
+          "out": 82
+        },
+        "path": "/harness001/shop",
+        "thought": "The cart button still shows 3 items, but the page hasn't changed and the cart didn't open; the button now has id 46, so I'll click it again.",
+        "action": "click",
+        "id": 46,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 9,
+        "latency": 2.49,
+        "usage": {
+          "in": 1732,
+          "out": 98
+        },
+        "path": "/harness001/shop",
+        "thought": "The cart is open and shows the three under-$50 keyboards with the cost breakdown: subtotal $89.97, tax (10%) $9.00, total $98.97, so the task is complete.",
+        "action": "done",
+        "id": -1,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      }
+    ]
+  },
+  "n_batches": 40,
+  "n_event_frames": 559,
+  "other_posts": {
+    "/fp": 2,
+    "/end": 2
+  },
+  "wall_begin": 1797358210.0197043,
+  "wall_end": 1797358255.4209423
+}

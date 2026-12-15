@@ -37,7 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_features import exec_defs, load_notebook_code  # noqa: E402
 
 FPRS = (0.05, 0.01)
-CELL = ["task", "input", "pacing", "typing"]
+CELL = ["task", "agent", "input", "pacing", "typing"]
 PACING_FEATS = ["mf_gap_log_med", "mf_gap_cv", "mf_gap_think_band_frac"]
 SECTION8_CELL, HELPERS_CELL, CONFIG_CELL, PACING_CELL = 29, 14, 3, 45
 MODEL_ORDER = {"naive": 0, "hardened": 1, "pacing-aware": 2}
@@ -162,6 +162,7 @@ def main():
         info = meta[f]
         feats["input"], feats["pacing"] = info.get("input", "?"), info.get("pacing", "?")
         feats["typing"] = info.get("typing", "keys")
+        feats["agent"] = info.get("llm_backend") or "script"
         feats["seed_session"], feats["file"] = info.get("seed"), str(f)
         rows.append(feats)
     H = pd.concat(rows, ignore_index=True)
@@ -182,7 +183,7 @@ def main():
             thr = {fpr: float(np.quantile(sh, 1 - fpr)) for fpr in FPRS}
             sa = m.predict_proba(XH)[:, 1]
             for k in range(len(H)):
-                score_rows.append(dict(model=name, seed=seed, file=H.file[k], task=H.task[k], input=H["input"][k],
+                score_rows.append(dict(model=name, seed=seed, file=H.file[k], task=H.task[k], agent=H.agent[k], input=H["input"][k],
                                        pacing=H.pacing[k], typing=H.typing[k], score=float(sa[k]), n_heldout_humans=len(sh),
                                        **{f"thr_{int(f * 100)}fpr": thr[f] for f in FPRS},
                                        **{f"det_{int(f * 100)}fpr": int(sa[k] >= thr[f]) for f in FPRS}))

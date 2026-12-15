@@ -1,0 +1,281 @@
+{
+  "label": "LLM-CDP-ollama-gemma3-12b",
+  "task": "Shopping",
+  "trial": 4,
+  "input": "cdp",
+  "pacing": "none",
+  "typing": "keys",
+  "seed": 601104,
+  "harness_task": "shop",
+  "start_url": "/shop",
+  "browser": "158.0.8127.108",
+  "os": "Windows-11-10.0.26300-SP0",
+  "window": [
+    60,
+    40,
+    1280,
+    900
+  ],
+  "calibration_err": null,
+  "motor_params": {
+    "fitts_a": 0.1,
+    "fitts_b": 0.13,
+    "mt_sigma": 0.15,
+    "report_hz": 125.0,
+    "report_jitter": 0.15,
+    "curvature_sd": 0.06,
+    "endpoint_sd": 0.045,
+    "endpoint_perp_sd": 0.02,
+    "undershoot_bias": -0.03,
+    "tremor_px": 0.35,
+    "p_extra_correction": 0.25
+  },
+  "key_params": {
+    "hold_med": 0.095,
+    "hold_sigma": 0.3,
+    "ik_med": 0.165,
+    "ik_sigma": 0.45,
+    "word_pause_med": 0.12,
+    "p_typo": 0.03
+  },
+  "pacing_preset": [
+    0.05,
+    0.3
+  ],
+  "agent": "llm",
+  "llm_backend": "ollama:gemma3:12b",
+  "status": "ok",
+  "error": null,
+  "actions": [
+    [
+      "click",
+      "llm#6",
+      6
+    ],
+    [
+      "type",
+      9
+    ],
+    [
+      "click",
+      "llm#7",
+      7
+    ],
+    [
+      "click",
+      "select",
+      13
+    ],
+    [
+      "click",
+      "llm#14",
+      14
+    ],
+    [
+      "click",
+      "llm#15",
+      15
+    ],
+    [
+      "click",
+      "llm#16",
+      16
+    ],
+    [
+      "click",
+      "llm#37",
+      37
+    ],
+    [
+      "click",
+      "llm#46",
+      46
+    ]
+  ],
+  "foreign_input": {
+    "mouse": 0,
+    "keys": 0,
+    "on_browser": 0
+  },
+  "llm": {
+    "backend": "ollama:gemma3:12b",
+    "goal": "Search the shop for keyboards, set the price filter to under $50, add the first three results to the cart, then open the cart and look at the cost breakdown.",
+    "done": true,
+    "n_steps": 10,
+    "errors": 0,
+    "outcome": {
+      "cart_items": 3,
+      "cart_open": true
+    },
+    "steps": [
+      {
+        "step": 0,
+        "latency": 4.09,
+        "usage": {
+          "in": 587,
+          "out": 46
+        },
+        "path": "/harness001/shop",
+        "thought": "I need to start by searching for keyboards.",
+        "action": "type",
+        "id": 6,
+        "text": "keyboards",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 1,
+        "latency": 4.01,
+        "usage": {
+          "in": 600,
+          "out": 46
+        },
+        "path": "/harness001/shop",
+        "thought": "I need to click the search button to see the search results.",
+        "action": "click",
+        "id": 7,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 2,
+        "latency": 7.16,
+        "usage": {
+          "in": 609,
+          "out": 74
+        },
+        "path": "/harness001/shop",
+        "thought": "I need to set the price filter to under $50, but I don't see a filter option on the page. I'll wait a bit to see if the page loads more options.",
+        "action": "wait",
+        "id": -1,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 3,
+        "latency": 7.41,
+        "usage": {
+          "in": 1558,
+          "out": 58
+        },
+        "path": "/harness001/shop",
+        "thought": "I need to set the price filter to under $50.",
+        "action": "select",
+        "id": 13,
+        "text": "",
+        "key": "0-50",
+        "value": "Under $50",
+        "direction": ""
+      },
+      {
+        "step": 4,
+        "latency": 7.14,
+        "usage": {
+          "in": 1248,
+          "out": 43
+        },
+        "path": "/harness001/shop",
+        "thought": "Add the first product to the cart.",
+        "action": "click",
+        "id": 14,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 5,
+        "latency": 7.16,
+        "usage": {
+          "in": 1260,
+          "out": 43
+        },
+        "path": "/harness001/shop",
+        "thought": "Add the second keyboard to the cart.",
+        "action": "click",
+        "id": 15,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 6,
+        "latency": 7.04,
+        "usage": {
+          "in": 1272,
+          "out": 43
+        },
+        "path": "/harness001/shop",
+        "thought": "Add the third keyboard to the cart.",
+        "action": "click",
+        "id": 16,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 7,
+        "latency": 7.08,
+        "usage": {
+          "in": 1284,
+          "out": 47
+        },
+        "path": "/harness001/shop",
+        "thought": "Now I need to open the cart to view the cost breakdown.",
+        "action": "click",
+        "id": 37,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 8,
+        "latency": 7.27,
+        "usage": {
+          "in": 1296,
+          "out": 50
+        },
+        "path": "/harness001/shop",
+        "thought": "I need to examine the cart contents to fulfill the final step of the task.",
+        "action": "click",
+        "id": 46,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 9,
+        "latency": 7.0,
+        "usage": {
+          "in": 1080,
+          "out": 50
+        },
+        "path": "/harness001/shop",
+        "thought": "The task is complete, I have opened the cart and can see the cost breakdown.",
+        "action": "done",
+        "id": -1,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      }
+    ]
+  },
+  "n_batches": 45,
+  "n_event_frames": 591,
+  "other_posts": {
+    "/fp": 2,
+    "/end": 2
+  },
+  "wall_begin": 1797359961.9363992,
+  "wall_end": 1797360052.2124615
+}
