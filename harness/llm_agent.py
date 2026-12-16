@@ -125,6 +125,21 @@ class OpenAICompat:
     def __init__(self, model):
         self.base = os.environ.get("OAI_BASE_URL", "http://localhost:8000/v1").rstrip("/")
         self.model, self.name = model, f"oai:{model}"
+        self.server_info = self._server_info()
+
+    def _server_info(self):
+        """What the server reports about the model (SGLang endpoints; best effort, no URL or address is kept)."""
+        root, out = self.base[:-3] if self.base.endswith("/v1") else self.base, {}
+        keys = {"get_model_info": ("model_path", "served_model_name", "model_type", "architectures", "weight_version"),
+                "get_server_info": ("version", "context_length", "dtype", "quantization", "kv_cache_dtype", "tp_size",
+                                    "speculative_algorithm", "speculative_draft_model_path")}
+        for ep, ks in keys.items():
+            try:
+                d = json.loads(urllib.request.urlopen(f"{root}/{ep}", timeout=15).read())
+                out.update({k: d[k] for k in ks if k in d})
+            except Exception:
+                pass
+        return out or None
 
     def __call__(self, prompt):
         body = {"model": self.model, "temperature": 0.2, "max_tokens": 1024,
@@ -280,5 +295,5 @@ def run(d, task, backend, max_steps=40, max_errors=4):
             pass
     d.page.wait_for_timeout(800)
     outcome = d.page.evaluate(CHECKS[task])
-    return dict(backend=backend.name, goal=goal, done=done, n_steps=len(steps), errors=errors,
+    return dict(backend=backend.name, backend_info=getattr(backend, "server_info", None), goal=goal, done=done, n_steps=len(steps), errors=errors,
                 outcome=outcome, steps=steps)

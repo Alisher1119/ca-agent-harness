@@ -1,0 +1,18 @@
+{
+  "note": "Queried 2026-12-16 after the qwen4 runs in llm_v1 and llm_os_v1 (same server, not restarted with another model as far as known). Size 35B-A3B inferred from the draft model.",
+  "model_path": "/models/qwen4-fp8",
+  "served_model_name": "qwen4",
+  "model_type": "qwen4_exp",
+  "architectures": [
+    "Qwen4ExpForConditionalGeneration"
+  ],
+  "weight_version": "default",
+  "version": "0.5.24.dev1+gcd1dc28",
+  "context_length": 524288,
+  "dtype": "auto",
+  "quantization": null,
+  "kv_cache_dtype": "fp8_e4m3",
+  "tp_size": 1,
+  "speculative_algorithm": "DFLASH",
+  "speculative_draft_model_path": "/models/Qwen4-35B-A3B-Dflash2"
+}
