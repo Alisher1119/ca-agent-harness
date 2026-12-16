@@ -132,7 +132,7 @@ def main():
                     help="fill: text fields set at once without keystrokes, as FP-Agent agents do")
     ap.add_argument("--agent", choices=["script", "llm"], default="script",
                     help="llm: a language model chooses every action (see harness/llm_agent.py)")
-    ap.add_argument("--backend", choices=["ollama", "claude", "api"], default="ollama", help="llm agent backend")
+    ap.add_argument("--backend", choices=["ollama", "claude", "api", "oai"], default="ollama", help="llm agent backend (oai: OpenAI-compatible server at OAI_BASE_URL)")
     ap.add_argument("--model", default=None, help="llm model (ollama tag, claude alias, or API model id)")
     ap.add_argument("--trials", type=int, default=1)
     ap.add_argument("--first-trial", type=int, default=1)

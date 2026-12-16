@@ -10,6 +10,8 @@ a = ap.parse_args()
 rows = []
 for f in sorted(glob.glob(f"{a.rec}/LLM-*/*.meta.json")):
     m = json.load(open(f, encoding="utf-8"))
+    if m.get("status") != "ok":
+        continue
     r = m.get("llm") or {}
     task = Path(f).name.split("_")[0]
     o = r.get("outcome") or {}

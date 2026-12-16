@@ -1,0 +1,306 @@
+{
+  "label": "LLM-OS-api-claude-opus-5-5",
+  "task": "Shopping",
+  "trial": 3,
+  "input": "os",
+  "pacing": "none",
+  "typing": "keys",
+  "seed": 600203,
+  "harness_task": "shop",
+  "start_url": "/shop",
+  "browser": "159.0.8154.60",
+  "os": "Windows-11-10.0.26300-SP0",
+  "window": [
+    60,
+    40,
+    1280,
+    900
+  ],
+  "calibration_err": [
+    [
+      0.0,
+      -7.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "motor_params": {
+    "fitts_a": 0.1,
+    "fitts_b": 0.13,
+    "mt_sigma": 0.15,
+    "report_hz": 125.0,
+    "report_jitter": 0.15,
+    "curvature_sd": 0.06,
+    "endpoint_sd": 0.045,
+    "endpoint_perp_sd": 0.02,
+    "undershoot_bias": -0.03,
+    "tremor_px": 0.35,
+    "p_extra_correction": 0.25
+  },
+  "key_params": {
+    "hold_med": 0.095,
+    "hold_sigma": 0.3,
+    "ik_med": 0.165,
+    "ik_sigma": 0.45,
+    "word_pause_med": 0.12,
+    "p_typo": 0.03
+  },
+  "pacing_preset": [
+    0.05,
+    0.3
+  ],
+  "agent": "llm",
+  "llm_backend": "api:claude-opus-5-5",
+  "status": "ok",
+  "error": null,
+  "actions": [
+    [
+      "click",
+      "llm#6",
+      6
+    ],
+    [
+      "type",
+      9
+    ],
+    [
+      "click",
+      "llm#7",
+      7
+    ],
+    [
+      "click",
+      "select",
+      13
+    ],
+    [
+      "click",
+      "llm#14",
+      14
+    ],
+    [
+      "click",
+      "llm#15",
+      15
+    ],
+    [
+      "click",
+      "llm#16",
+      16
+    ],
+    [
+      "click",
+      "llm#37",
+      37
+    ],
+    [
+      "click",
+      "llm#46",
+      46
+    ]
+  ],
+  "foreign_input": {
+    "mouse": 0,
+    "keys": 0,
+    "on_browser": 0
+  },
+  "llm": {
+    "backend": "api:claude-opus-5-5",
+    "goal": "Search the shop for keyboards, set the price filter to under $50, add the first three results to the cart, then open the cart and look at the cost breakdown.",
+    "done": true,
+    "n_steps": 10,
+    "errors": 0,
+    "outcome": {
+      "cart_items": 3,
+      "cart_open": true
+    },
+    "steps": [
+      {
+        "step": 0,
+        "latency": 2.29,
+        "usage": {
+          "in": 1113,
+          "out": 51
+        },
+        "path": "/harness001/shop",
+        "thought": "Type keyboards into the search field.",
+        "action": "type",
+        "id": 6,
+        "text": "keyboards",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 1,
+        "latency": 1.51,
+        "usage": {
+          "in": 1132,
+          "out": 68
+        },
+        "path": "/harness001/shop",
+        "thought": "The search field already contains 'keyboards', so I'll click Search to run the query.",
+        "action": "click",
+        "id": 7,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 2,
+        "latency": 2.89,
+        "usage": {
+          "in": 1143,
+          "out": 58
+        },
+        "path": "/harness001/shop",
+        "thought": "Search clicked but no results yet shown; wait for results to load.",
+        "action": "wait",
+        "id": -1,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 3,
+        "latency": 1.66,
+        "usage": {
+          "in": 2437,
+          "out": 51
+        },
+        "path": "/harness001/shop",
+        "thought": "Set the price filter to Under $50.",
+        "action": "select",
+        "id": 13,
+        "text": "",
+        "key": "",
+        "value": "0-50",
+        "direction": ""
+      },
+      {
+        "step": 4,
+        "latency": 1.73,
+        "usage": {
+          "in": 1965,
+          "out": 65
+        },
+        "path": "/harness001/shop",
+        "thought": "Filter applied; add the first result, Budget Membrane Keyboard, to the cart.",
+        "action": "click",
+        "id": 14,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 5,
+        "latency": 2.34,
+        "usage": {
+          "in": 1979,
+          "out": 53
+        },
+        "path": "/harness001/shop",
+        "thought": "First item added (cart shows 1); add the second result next.",
+        "action": "click",
+        "id": 15,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 6,
+        "latency": 1.75,
+        "usage": {
+          "in": 1994,
+          "out": 59
+        },
+        "path": "/harness001/shop",
+        "thought": "Two items added; add the third result (RGB Membrane Keyboard).",
+        "action": "click",
+        "id": 16,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 7,
+        "latency": 1.17,
+        "usage": {
+          "in": 2006,
+          "out": 53
+        },
+        "path": "/harness001/shop",
+        "thought": "Three items added (cart shows 3); open the cart.",
+        "action": "click",
+        "id": 37,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 8,
+        "latency": 2.47,
+        "usage": {
+          "in": 2020,
+          "out": 72
+        },
+        "path": "/harness001/shop",
+        "thought": "Clicking the cart didn't open the cart view, since the page still shows search results; try the cart button again (now #46).",
+        "action": "click",
+        "id": 46,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 9,
+        "latency": 2.1,
+        "usage": {
+          "in": 1732,
+          "out": 161
+        },
+        "path": "/harness001/shop",
+        "thought": "The cart is open and shows the three keyboards under $50 plus the cost breakdown, so the task is finished.",
+        "action": "done",
+        "id": -1,
+        "text": "The cart has 3 keyboards: Budget Membrane Keyboard $24.99, Basic USB Keyboard $19.99 and RGB Membrane Keyboard $44.99. Subtotal $89.97, tax (10%) $9.00, total $98.97.",
+        "key": "",
+        "value": "",
+        "direction": ""
+      }
+    ]
+  },
+  "n_batches": 31,
+  "n_event_frames": 340,
+  "other_posts": {
+    "/end": 2,
+    "/fp": 2
+  },
+  "wall_begin": 1797395311.3421981,
+  "wall_end": 1797395346.0404885
+}

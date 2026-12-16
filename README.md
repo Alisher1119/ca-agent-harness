@@ -118,6 +118,13 @@ human waits sent through CDP in 87% (Forums) / 100% (Shopping) of sessions, and 
 (`results/detection_rates.csv`). It may detect CDP input. All LLM sessions are CDP; OS-input LLM runs are needed to
 separate the two. 10 sessions per cell, one machine, one site.
 
+OS input (`recordings/llm_os_v1/`, `results/llm_os_v1/`, Claude Opus 5.5 only so far, 10 + 10 sessions, 20/20 tasks done;
+one Shopping session aborted by the failsafe for real mouse input and re-recorded). Flagged at 5% FPR (1%), CDP → OS:
+pacing-aware Forums 100% (96%) → 100% (66%), Shopping 100% (90%) → 59% (6%); hardened Shopping 30% → 83% (9%), Forums 0% → 0%;
+naive 0–1%. On Forums the pacing-aware detector keeps catching the LLM agent with OS input (scripted agent with human waits
+via OS: 1.8%), so there it detects the pauses; on Shopping part of the CDP rate was the input path.
+`--backend oai` uses any OpenAI-compatible server (`OAI_BASE_URL`, e.g. SGLang).
+
 ## Calibration / to do
 - Model parameters are documented defaults, not fitted. Next: fit them (and the `human`/`llm` pacing presets)
   to FP-Agent human sessions, keeping the held-out humans for testing.

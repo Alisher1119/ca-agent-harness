@@ -119,6 +119,25 @@ class Ollama:
         return r["message"]["content"], {"in": r.get("prompt_eval_count"), "out": r.get("eval_count")}
 
 
+class OpenAICompat:
+    """Any OpenAI-compatible /v1/chat/completions server (SGLang, vLLM, llama.cpp). Base URL from OAI_BASE_URL."""
+
+    def __init__(self, model):
+        self.base = os.environ.get("OAI_BASE_URL", "http://localhost:8000/v1").rstrip("/")
+        self.model, self.name = model, f"oai:{model}"
+
+    def __call__(self, prompt):
+        body = {"model": self.model, "temperature": 0.2, "max_tokens": 1024,
+                "response_format": {"type": "json_schema", "json_schema": {"name": "action", "schema": SCHEMA}},
+                "chat_template_kwargs": {"enable_thinking": False},
+                "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}
+        req = urllib.request.Request(self.base + "/chat/completions", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        r = json.loads(urllib.request.urlopen(req, timeout=300).read())
+        u = r.get("usage") or {}
+        return r["choices"][0]["message"]["content"], {"in": u.get("prompt_tokens"), "out": u.get("completion_tokens")}
+
+
 class ClaudeCLI:
     """Claude Code in print mode, no tools, no session saved, run from an empty folder (no CLAUDE.md is read).
     ANTHROPIC_API_KEY is removed from its environment so it uses the user's Claude Code sign-in."""
@@ -170,6 +189,8 @@ def make_backend(kind, model):
         return ClaudeCLI(model)
     if kind == "api":
         return AnthropicAPI(model or "claude-opus-5-5")
+    if kind == "oai":
+        return OpenAICompat(model or "qwen4")
     raise ValueError(kind)
 
 

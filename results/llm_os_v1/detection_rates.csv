@@ -1,0 +1,7 @@
+model,task,agent,input,pacing,typing,n_sessions,n_seeds,median_score,det@5%FPR,ci95@5%FPR,det@1%FPR,ci95@1%FPR,med_gap_log_med,med_gap_cv,med_gap_think_band_frac
+naive,Forums,api:claude-opus-5-5,os,none,keys,10,10,0.001,0.01,"[0.000, 0.033]",0.0,"[0.000, 0.000]",5.206,2.072,0.007
+naive,Shopping,api:claude-opus-5-5,os,none,keys,10,10,0.001,0.0,"[0.000, 0.000]",0.0,"[0.000, 0.000]",5.928,1.22,0.389
+hardened,Forums,api:claude-opus-5-5,os,none,keys,10,10,0.003,0.0,"[0.000, 0.000]",0.0,"[0.000, 0.000]",5.206,2.072,0.007
+hardened,Shopping,api:claude-opus-5-5,os,none,keys,10,10,0.458,0.83,"[0.687, 0.973]",0.09,"[0.004, 0.176]",5.928,1.22,0.389
+pacing-aware,Forums,api:claude-opus-5-5,os,none,keys,10,10,0.97,1.0,"[1.000, 1.000]",0.66,"[0.421, 0.899]",5.206,2.072,0.007
+pacing-aware,Shopping,api:claude-opus-5-5,os,none,keys,10,10,0.659,0.59,"[0.449, 0.731]",0.06,"[0.000, 0.137]",5.928,1.22,0.389
