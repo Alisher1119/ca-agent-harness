@@ -111,9 +111,12 @@ Share of sessions flagged, 10 seeds, threshold at 5% false alarms on held-out FP
 | pacing-aware (substitution incl. pacing) | 100% | 100% | 100% | 99% | 31% | 100% |
 
 At 1% false alarms the pacing-aware detector flags 90% / 96% (Opus), 80% / 37% (gemma), 2% / 80% (qwen).
-The naive and hardened detectors miss real LLM agents that move the mouse and type key by key; the pacing-aware one
-catches them mostly through their inference-time pauses. qwen Shopping is the exception: its many failed, repeated
-steps give more irregular gaps (`mf_gap_cv` 2.1 vs 1.2–1.3). 10 sessions per cell, one machine, one site.
+The naive and hardened detectors miss real LLM agents that move the mouse and type key by key. The pacing-aware one
+flags most of them (qwen Shopping is the exception: its failed, repeated steps give more irregular gaps, `mf_gap_cv`
+2.1 vs 1.2–1.3), but this cannot be credited to the inference pauses: the same detector flags the scripted agent with
+human waits sent through CDP in 87% (Forums) / 100% (Shopping) of sessions, and the same agent sent as OS input in 1.8%
+(`results/detection_rates.csv`). It may detect CDP input. All LLM sessions are CDP; OS-input LLM runs are needed to
+separate the two. 10 sessions per cell, one machine, one site.
 
 ## Calibration / to do
 - Model parameters are documented defaults, not fitted. Next: fit them (and the `human`/`llm` pacing presets)
