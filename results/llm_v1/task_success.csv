@@ -1,6 +1,8 @@
 agent,task,n,success,done,med_steps,errors,med_step_latency_s
 api:claude-opus-5-5,Forums,10,10,10,6.0,0,2.5
 api:claude-opus-5-5,Shopping,10,10,10,10.0,0,2.2375
+oai:qwen4,Forums,10,9,9,6.0,0,0.575
+oai:qwen4,Shopping,10,6,6,10.5,20,0.675
 ollama:gemma3:12b,Forums,10,10,10,6.0,2,6.8774999999999995
 ollama:gemma3:12b,Shopping,10,9,10,12.0,0,7.095
 ollama:qwen3:14b,Forums,10,0,10,6.0,0,3.825

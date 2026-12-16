@@ -125,6 +125,12 @@ naive 0–1%. On Forums the pacing-aware detector keeps catching the LLM agent w
 via OS: 1.8%), so there it detects the pauses; on Shopping part of the CDP rate was the input path.
 `--backend oai` uses any OpenAI-compatible server (`OAI_BASE_URL`, e.g. SGLang).
 
+qwen4 (SGLang server, `oai:qwen4`, 2026-12-16; ~0.7 s per step): 20 CDP + 20 OS sessions. Tasks done CDP 6/10 Shopping,
+9/10 Forums; OS 8/10, 10/10. Flagged at 5% FPR, Shopping / Forums: CDP naive 0/0%, hardened 0/10%, pacing-aware 92/95%;
+OS naive 7/11%, hardened 7/0%, pacing-aware 13/4%. A fast LLM agent with OS input escapes all three detectors; the same
+agent through CDP is caught by the pacing-aware one, so that rate came from the input path. qwen4 replaces qwen3:14b
+in the write-up; gemma3 OS runs not done yet. Aborted/contaminated sessions are kept with their status and not scored.
+
 ## Calibration / to do
 - Model parameters are documented defaults, not fitted. Next: fit them (and the `human`/`llm` pacing presets)
   to FP-Agent human sessions, keeping the held-out humans for testing.

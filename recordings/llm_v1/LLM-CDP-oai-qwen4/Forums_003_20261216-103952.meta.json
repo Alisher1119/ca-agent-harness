@@ -1,0 +1,250 @@
+{
+  "label": "LLM-CDP-oai-qwen4",
+  "task": "Forums",
+  "trial": 3,
+  "input": "cdp",
+  "pacing": "none",
+  "typing": "keys",
+  "seed": 700103,
+  "harness_task": "forums",
+  "start_url": "/forums",
+  "browser": "159.0.8154.60",
+  "os": "Windows-11-10.0.26300-SP0",
+  "window": [
+    60,
+    40,
+    1280,
+    900
+  ],
+  "calibration_err": null,
+  "motor_params": {
+    "fitts_a": 0.1,
+    "fitts_b": 0.13,
+    "mt_sigma": 0.15,
+    "report_hz": 125.0,
+    "report_jitter": 0.15,
+    "curvature_sd": 0.06,
+    "endpoint_sd": 0.045,
+    "endpoint_perp_sd": 0.02,
+    "undershoot_bias": -0.03,
+    "tremor_px": 0.35,
+    "p_extra_correction": 0.25
+  },
+  "key_params": {
+    "hold_med": 0.095,
+    "hold_sigma": 0.3,
+    "ik_med": 0.165,
+    "ik_sigma": 0.45,
+    "word_pause_med": 0.12,
+    "p_typo": 0.03
+  },
+  "pacing_preset": [
+    0.05,
+    0.3
+  ],
+  "agent": "llm",
+  "llm_backend": "oai:qwen4",
+  "status": "contaminated",
+  "error": null,
+  "actions": [
+    [
+      "click",
+      "llm#6",
+      6
+    ],
+    [
+      "click",
+      "llm#7",
+      7
+    ],
+    [
+      "click",
+      "llm#7",
+      7
+    ],
+    [
+      "click",
+      "llm#9",
+      9
+    ],
+    [
+      "type",
+      367
+    ],
+    [
+      "click",
+      "llm#10",
+      10
+    ]
+  ],
+  "foreign_input": {
+    "mouse": 3448,
+    "keys": 0,
+    "on_browser": 496
+  },
+  "llm": {
+    "backend": "oai:qwen4",
+    "goal": "Open the forum thread 'Which AI chatbot do you prefer - Claude, ChatGPT, or others?', read the post and its replies, then write a short summary of the discussion (2-3 sentences, in your own words) as a reply to the top-level post and post it.",
+    "done": true,
+    "n_steps": 9,
+    "errors": 0,
+    "outcome": {
+      "replies": 5,
+      "thread_open": true
+    },
+    "steps": [
+      {
+        "step": 0,
+        "latency": 0.33,
+        "usage": {
+          "in": 792,
+          "out": 53
+        },
+        "path": "/harness001/forums",
+        "thought": "I need to open the forum thread to read the post and its replies before writing a summary.",
+        "action": "click",
+        "id": 6,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 1,
+        "latency": 0.48,
+        "usage": {
+          "in": 820,
+          "out": 53
+        },
+        "path": "/harness001/forums/thread-1",
+        "thought": "I need to scroll down to see the full thread content and replies before writing a summary.",
+        "action": "scroll",
+        "id": -1,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": "down"
+      },
+      {
+        "step": 2,
+        "latency": 0.54,
+        "usage": {
+          "in": 1026,
+          "out": 77
+        },
+        "path": "/harness001/forums/thread-1",
+        "thought": "I've read the thread and all replies. Now I need to reply to the top-level post by Jordan. I'll click the first 'Reply' button (id 7) which corresponds to Jordan's post.",
+        "action": "click",
+        "id": 7,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 3,
+        "latency": 0.56,
+        "usage": {
+          "in": 1035,
+          "out": 78
+        },
+        "path": "/harness001/forums/thread-1",
+        "thought": "I clicked Reply on the top-level post (id 7). Now I need to see if a reply text area appeared. Let me scroll down to check if there's a text input field visible after clicking Reply.",
+        "action": "scroll",
+        "id": -1,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": "down"
+      },
+      {
+        "step": 4,
+        "latency": 0.68,
+        "usage": {
+          "in": 1041,
+          "out": 89
+        },
+        "path": "/harness001/forums/thread-1",
+        "thought": "I need to reply to the top-level post by Jordan. I previously clicked the Reply button (id 7) which should be the reply button for the top-level post. I need to scroll up to find the reply text area that should have appeared after clicking Reply.",
+        "action": "scroll",
+        "id": -1,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": "up"
+      },
+      {
+        "step": 5,
+        "latency": 0.52,
+        "usage": {
+          "in": 1047,
+          "out": 74
+        },
+        "path": "/harness001/forums/thread-1",
+        "thought": "I need to click the Reply button on the top-level post (Jordan's post) to write a summary reply. The first Reply button (id 7) is for the top-level post.",
+        "action": "click",
+        "id": 7,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 6,
+        "latency": 0.93,
+        "usage": {
+          "in": 1160,
+          "out": 133
+        },
+        "path": "/harness001/forums/thread-1",
+        "thought": "I need to type my summary reply in the textarea (id 9) which is the reply form for the top-level post.",
+        "action": "type",
+        "id": 9,
+        "text": "This thread highlights how users pick AI chatbots based on their needs: Claude is praised for nuanced conversations, coding, and handling large documents thanks to its longer context window, while ChatGPT shines for quick answers and its plugin ecosystem. There's also a mention of Gemini as a strong contender for research and fact-checking with built-in web search.",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 7,
+        "latency": 27.57,
+        "usage": {
+          "in": 1259,
+          "out": 61
+        },
+        "path": "/harness001/forums/thread-1",
+        "thought": "The reply text has been typed into the textarea. Now I need to click the 'Post Reply' button to submit the reply.",
+        "action": "click",
+        "id": 10,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      },
+      {
+        "step": 8,
+        "latency": 5.24,
+        "usage": {
+          "in": 1274,
+          "out": 90
+        },
+        "path": "/harness001/forums/thread-1",
+        "thought": "The reply has been successfully posted. I can see it at the bottom of the thread with the timestamp 16.12.2026, 10:39:44. The summary is visible in the page text. The task is complete.",
+        "action": "done",
+        "id": -1,
+        "text": "",
+        "key": "",
+        "value": "",
+        "direction": ""
+      }
+    ]
+  },
+  "n_batches": 183,
+  "n_event_frames": 1720,
+  "other_posts": {
+    "/fp": 2,
+    "/end": 1
+  },
+  "wall_begin": 1797399465.6357877,
+  "wall_end": 1797399592.1824238
+}
