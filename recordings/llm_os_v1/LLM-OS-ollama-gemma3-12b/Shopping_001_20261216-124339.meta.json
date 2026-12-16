@@ -1,0 +1,88 @@
+{
+  "label": "LLM-OS-ollama-gemma3-12b",
+  "task": "Shopping",
+  "trial": 1,
+  "input": "os",
+  "pacing": "none",
+  "typing": "keys",
+  "seed": 600201,
+  "harness_task": "shop",
+  "start_url": "/shop",
+  "browser": "159.0.8154.60",
+  "os": "Windows-11-10.0.26300-SP0",
+  "window": [
+    60,
+    40,
+    1280,
+    900
+  ],
+  "calibration_err": [
+    [
+      0.0,
+      -7.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "motor_params": {
+    "fitts_a": 0.1,
+    "fitts_b": 0.13,
+    "mt_sigma": 0.15,
+    "report_hz": 125.0,
+    "report_jitter": 0.15,
+    "curvature_sd": 0.06,
+    "endpoint_sd": 0.045,
+    "endpoint_perp_sd": 0.02,
+    "undershoot_bias": -0.03,
+    "tremor_px": 0.35,
+    "p_extra_correction": 0.25
+  },
+  "key_params": {
+    "hold_med": 0.095,
+    "hold_sigma": 0.3,
+    "ik_med": 0.165,
+    "ik_sigma": 0.45,
+    "word_pause_med": 0.12,
+    "p_typo": 0.03
+  },
+  "pacing_preset": [
+    0.05,
+    0.3
+  ],
+  "agent": "llm",
+  "llm_backend": "ollama:gemma3:12b",
+  "status": "aborted",
+  "error": "Abort: failsafe: foreground window is 'Claude', not the harness browser",
+  "actions": [],
+  "foreign_input": {
+    "mouse": 0,
+    "keys": 0,
+    "on_browser": 0
+  },
+  "llm": null,
+  "n_batches": 15,
+  "n_event_frames": 154,
+  "other_posts": {
+    "/fp": 2
+  },
+  "wall_begin": 1797406932.2711458,
+  "wall_end": 1797407019.7339041
+}

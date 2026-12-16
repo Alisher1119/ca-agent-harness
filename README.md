@@ -129,7 +129,13 @@ qwen4 (SGLang server, `oai:qwen4`, 2026-12-16; ~0.7 s per step): 20 CDP + 20 OS 
 9/10 Forums; OS 8/10, 10/10. Flagged at 5% FPR, Shopping / Forums: CDP naive 0/0%, hardened 0/10%, pacing-aware 92/95%;
 OS naive 7/11%, hardened 7/0%, pacing-aware 13/4%. A fast LLM agent with OS input escapes all three detectors; the same
 agent through CDP is caught by the pacing-aware one, so that rate came from the input path. qwen4 replaces qwen3:14b
-in the write-up; gemma3 OS runs not done yet. Aborted/contaminated sessions are kept with their status and not scored.
+in the write-up. gemma3 is reported with CDP only: its OS runs were dropped (3 of 20 clean; `results/llm_os_v1` is
+scored on Claude and qwen4 only). Aborted/contaminated sessions are kept with their status and not scored.
+
+OS-input pitfalls (found 2026-12-16): AnyDesk running on the PC swallows injected mouse input; a batch killed mid-click
+leaves a button logically down; and the old ALT tap used to take the foreground put Electron windows (e.g. the Claude app)
+into menu mode, which captures the mouse. `input_os.py` now taps F24 instead of ALT and releases the buttons at start;
+calibration waits up to 1.5 s for the first mousemove.
 
 ## Calibration / to do
 - Model parameters are documented defaults, not fitted. Next: fit them (and the `human`/`llm` pacing presets)

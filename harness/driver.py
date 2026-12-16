@@ -64,11 +64,17 @@ class ScreenMap:
         errs = []
         for _ in range(rounds):
             for cx, cy in [(self.iw * 0.3, self.ih * 0.4), (self.iw * 0.6, self.ih * 0.6)]:
+                self.page.evaluate("window.__hmm=null")
                 self.osin.move(*self(cx, cy), check=False)
                 time.sleep(0.05)
-                self.osin.move(*self(cx + 1, cy + 1), check=False)  # second move guarantees a mousemove
-                time.sleep(0.15)
-                got = self.page.evaluate("window.__hmm")
+                got, t_end = None, time.time() + 1.5  # the page can be slow to see the first moves (window just shown)
+                while not got and time.time() < t_end:
+                    self.osin.move(*self(cx + 1, cy + 1), check=False)  # a second move guarantees a mousemove
+                    time.sleep(0.15)
+                    got = self.page.evaluate("window.__hmm")
+                    if not got:
+                        self.osin.move(*self(cx, cy), check=False)
+                        time.sleep(0.05)
                 if not got:
                     raise Abort("calibration: page saw no mousemove (is the browser window visible?)")
                 ex, ey = got[0] - (cx + 1), got[1] - (cy + 1)

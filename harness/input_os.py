@@ -192,8 +192,9 @@ def focus_window(marker: str) -> bool:
     user32.EnumWindows(cb, 0)
     if not found:
         return False
-    # an ALT tap lets this process take the foreground (Windows foreground-lock rule)
-    alt = [INPUT(INPUT_KEYBOARD, _U(ki=KEYBDINPUT(0x12, 0, f, 0, 0))) for f in (0, KEYEVENTF_KEYUP)]
+    # a key tap lets this process take the foreground (Windows foreground-lock rule). F24 (0x87), not ALT: a lone ALT
+    # puts the current foreground window (e.g. an Electron app) into menu mode, which captures all mouse input.
+    alt = [INPUT(INPUT_KEYBOARD, _U(ki=KEYBDINPUT(0x87, 0, f, 0, 0))) for f in (0, KEYEVENTF_KEYUP)]
     user32.SendInput(2, (INPUT * 2)(*alt), ctypes.sizeof(INPUT))
     user32.ShowWindow(found[0], 9)  # SW_RESTORE
     user32.SetForegroundWindow(found[0])
@@ -209,6 +210,9 @@ class OSInput:
     def __init__(self, window_marker: str, failsafe_px: int = 40):
         set_dpi_aware()
         winmm.timeBeginPeriod(1)
+        # release any button left logically down by a run that was killed mid-click (it would capture all mouse input)
+        for flag in (0x0004, 0x0010, 0x0040):  # LEFTUP, RIGHTUP, MIDDLEUP
+            user32.mouse_event(flag, 0, 0, 0, 0)
         self.marker = window_marker
         self.failsafe_px = failsafe_px
         self.last: tuple[int, int] | None = None

@@ -6,9 +6,12 @@ import pandas as pd
 ap = argparse.ArgumentParser()
 ap.add_argument("--rec", default="recordings/llm_v1")
 ap.add_argument("--out", default="results/llm_v1")
+ap.add_argument("--skip", nargs="*", default=[], help="skip agent folders whose name contains any of these")
 a = ap.parse_args()
 rows = []
 for f in sorted(glob.glob(f"{a.rec}/LLM-*/*.meta.json")):
+    if any(k in Path(f).parent.name for k in a.skip):
+        continue
     m = json.load(open(f, encoding="utf-8"))
     if m.get("status") != "ok":
         continue
