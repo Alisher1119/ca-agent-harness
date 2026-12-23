@@ -1,6 +1,6 @@
 {
-  "title": "ca-agent-harness: recorded human-like browser agent on the FP-Agent website",
-  "description": "Harness that records a scripted human-like agent (minimum-jerk pointer paths with Fitts' law timing, submovements, log-normal key timing; input through the browser automation interface or the operating-system cursor) on a local copy of the FP-Agent website with its original recorder, together with the recorded sessions, detector scores and results used in \"Dependence of Behavioural Detectors of AI Browser Agents on Mouse Movement: A Feature-Substitution Study\" (ICAIIT, Vol. 15, Iss. 2). The FP-Agent website itself is not included.",
+  "title": "ca-agent-harness: recorded human-like and LLM browser agents on the FP-Agent website",
+  "description": "Harness that records human-like browser agents on a local copy of the FP-Agent website with its original recorder: a scripted agent (minimum-jerk pointer paths with Fitts' law timing, submovements, log-normal key timing) and LLM agents (Claude Opus 5.5, Gemma 3 12B, Qwen4) that read the page as text and choose one action per step, with input through the browser automation interface or the operating-system cursor. Includes the recorded sessions, detector scores, exact binomial intervals, input-path and scroll-feature swap tests and the other results. Versions 1.0 and 1.1 hold the material used in \"Dependence of Behavioural Detectors of AI Browser Agents on Mouse Movement: A Feature-Substitution Study\" (ICAIIT, Vol. 15, Iss. 2); version 1.2 adds the LLM agents. The FP-Agent website itself is not included.",
   "upload_type": "software",
   "license": "MIT",
   "creators": [
@@ -16,7 +16,19 @@
     }
   ],
   "related_identifiers": [
-    {"identifier": "10.5281/zenodo.25012360", "relation": "isSupplementTo", "resource_type": "software"}
+    {
+      "identifier": "10.5281/zenodo.25012360",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
   ],
-  "keywords": ["AI agent", "browser agent", "bot detection", "mouse dynamics", "behavioural biometrics", "human-like agent"]
+  "keywords": [
+    "AI agent",
+    "browser agent",
+    "LLM agent",
+    "bot detection",
+    "mouse dynamics",
+    "behavioural biometrics",
+    "human-like agent"
+  ]
 }
