@@ -1,0 +1,41 @@
+Scripted agent: 62 CDP and 62 OS sessions, strata: ['Forums / human waits / keys', 'Forums / llm waits / fill', 'Forums / llm waits / keys', 'Shopping / human waits / keys', 'Shopping / llm waits / fill', 'Shopping / llm waits / keys']
+Claude Opus 5.5: 20 CDP and 20 OS sessions, strata: ['Forums', 'Shopping']
+Qwen4: 20 CDP and 20 OS sessions, strata: ['Forums', 'Shopping']
+
+Features per group with separation >= 0.8 in every agent set / in at least one / number of features
+        every set  at least one  features
+group                                    
+keys            0             0        24
+mouse           3             7        43
+pacing          0             0         3
+scroll          0             8        14
+
+Twenty features with the largest separation in the weakest agent set (medians CDP -> OS)
+mf_mm_vcv_med                mouse   human 0.799 | Scripted agent: 0.835 -> 0.671 (1.00)  Claude Opus 5.5: 0.845 -> 0.702 (1.00)  Qwen4: 0.861 -> 0.687 (1.00)
+mf_mm_zero_frac              mouse   human 0.0425 | Scripted agent: 0.159 -> 0.0062 (1.00)  Claude Opus 5.5: 0.183 -> 0.00941 (1.00)  Qwen4: 0.167 -> 0.00587 (1.00)
+mf_mm_dt_cv                  mouse   human 0.631 | Scripted agent: 0.791 -> 1.25 (0.96)  Claude Opus 5.5: 0.0615 -> 0.791 (1.00)  Qwen4: 0.829 -> 1.29 (0.93)
+fp_33                        scroll  human 75.9 | Scripted agent: -1 -> 68.8 (1.00)  Claude Opus 5.5: -1 -> 4.1 (0.55)  Qwen4: -1 -> 107 (0.87)
+fp_26                        scroll  human 188 | Scripted agent: 100 -> 350 (1.00)  Claude Opus 5.5: 52 -> 185 (0.53)  Qwen4: 93.4 -> 370 (1.00)
+fp_27                        scroll  human 162 | Scripted agent: 100 -> 398 (1.00)  Claude Opus 5.5: 60.5 -> 160 (0.53)  Qwen4: 100 -> 413 (0.73)
+mf_scroll_quant_frac         scroll  human 0.172 | Scripted agent: 0.798 -> 0.138 (1.00)  Claude Opus 5.5: 0.667 -> 0.0952 (0.45)  Qwen4: 0.875 -> 0.144 (0.90)
+mf_mm_dt_mode_frac           mouse   human 0.588 | Scripted agent: 0.51 -> 0.142 (0.66)  Claude Opus 5.5: 0.827 -> 0.805 (0.44)  Qwen4: 0.289 -> 0.132 (0.50)
+fp_32                        scroll  human 148 | Scripted agent: 0 -> 127 (1.00)  Claude Opus 5.5: -0.5 -> 5.8 (0.43)  Qwen4: 0 -> 192 (0.90)
+mf_mm_rough_med              mouse   human 0.552 | Scripted agent: 0.326 -> 0.305 (0.38)  Claude Opus 5.5: 0.336 -> 0.421 (0.85)  Qwen4: 0.333 -> 0.319 (0.49)
+fp_31                        scroll  human 369 | Scripted agent: 0.1 -> 667 (1.00)  Claude Opus 5.5: -0.45 -> 301 (0.35)  Qwen4: 0.1 -> 702 (1.00)
+fp_30                        scroll  human 429 | Scripted agent: 0.1 -> 678 (1.00)  Claude Opus 5.5: -0.45 -> 227 (0.35)  Qwen4: 0.1 -> 698 (1.00)
+mf_scroll_dt_cv              scroll  human 0.984 | Scripted agent: 0.306 -> 0.196 (0.65)  Claude Opus 5.5: 0.255 -> 0.186 (0.35)  Qwen4: 0.33 -> 0.21 (0.34)
+fp_28                        scroll  human 101 | Scripted agent: 2 -> 202 (0.66)  Claude Opus 5.5: 21 -> 87.5 (0.33)  Qwen4: 79 -> 268 (0.44)
+mf_scroll_unique_ratio       scroll  human 0.414 | Scripted agent: 0.321 -> 0.102 (0.82)  Claude Opus 5.5: 0.5 -> 0.571 (0.30)  Qwen4: 0.188 -> 0.0909 (0.65)
+fp_29                        scroll  human 55.9 | Scripted agent: 0.894 -> 133 (0.68)  Claude Opus 5.5: 14.8 -> 51.7 (0.27)  Qwen4: 26.4 -> 147 (0.74)
+mf_key_ik_cv                 keys    human 0.927 | Scripted agent: 0.542 -> 0.605 (0.26)  Claude Opus 5.5: 0.523 -> 0.551 (0.25)  Qwen4: 0.53 -> 0.564 (0.45)
+fp_43                        keys    human 1 | Scripted agent: 0 -> 0 (0.24)  Claude Opus 5.5: 0 -> 0 (0.40)  Qwen4: 0 -> 0 (0.41)
+fp_09                        mouse   human 25.5 | Scripted agent: 21.4 -> 20.3 (0.15)  Claude Opus 5.5: 21.5 -> 23.7 (0.18)  Qwen4: 21.9 -> 23.1 (0.18)
+mf_click_premove_pause_med   mouse   human 42.7 | Scripted agent: 122 -> 131 (0.23)  Claude Opus 5.5: 132 -> 134 (0.14)  Qwen4: 109 -> 145 (0.52)
+
+Mean separation per group and agent set
+agent_set  Scripted agent  Claude Opus 5.5  Qwen4
+group                                            
+keys                 0.06             0.09   0.14
+mouse                0.16             0.30   0.16
+pacing               0.18             0.10   0.04
+scroll               0.70             0.32   0.62
