@@ -1,0 +1,298 @@
+model,set,task,agent,input,pacing,typing,n_sessions,n_seeds,det@5%FPR,cp_low@5%,cp_high@5%,det@1%FPR,cp_low@1%,cp_high@1%
+naive,scripted,Forums,script,cdp,llm,fill,10,10,0.01,0.0,0.3241,0.0,0.0,0.3085
+naive,scripted,Shopping,script,cdp,llm,fill,10,10,0.06,0.0002,0.3946,0.01,0.0,0.3241
+naive,scripted,Forums,script,cdp,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+naive,scripted,Shopping,script,cdp,human,keys,11,10,0.0636,0.0004,0.3777,0.0091,0.0,0.2994
+naive,scripted,Forums,script,cdp,llm,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+naive,scripted,Shopping,script,cdp,llm,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+naive,scripted,Forums,script,os,human,keys,11,10,0.0091,0.0,0.2994,0.0,0.0,0.2849
+naive,scripted,Shopping,script,os,human,keys,11,10,0.0273,0.0,0.327,0.0,0.0,0.2849
+naive,scripted,Forums,script,os,llm,keys,10,10,0.11,0.0037,0.457,0.05,0.0,0.3813
+naive,scripted,Shopping,script,os,llm,keys,10,10,0.15,0.011,0.5028,0.02,0.0,0.3391
+naive,scripted,Forums,script,os,llm,fill,10,10,0.16,0.0134,0.5138,0.02,0.0,0.3391
+naive,scripted,Shopping,script,os,llm,fill,10,10,0.13,0.0069,0.4803,0.02,0.0,0.3391
+naive,llm_v1,Forums,api:claude-opus-5-5,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+naive,llm_v1,Shopping,api:claude-opus-5-5,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+naive,llm_v1,Forums,oai:qwen4,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+naive,llm_v1,Shopping,oai:qwen4,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+naive,llm_v1,Forums,ollama:gemma3:12b,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+naive,llm_v1,Shopping,ollama:gemma3:12b,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+naive,llm_os_v1,Forums,api:claude-opus-5-5,os,none,keys,10,10,0.01,0.0,0.3241,0.0,0.0,0.3085
+naive,llm_os_v1,Shopping,api:claude-opus-5-5,os,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+naive,llm_os_v1,Forums,oai:qwen4,os,none,keys,10,10,0.11,0.0037,0.457,0.01,0.0,0.3241
+naive,llm_os_v1,Shopping,oai:qwen4,os,none,keys,10,10,0.07,0.0004,0.4077,0.01,0.0,0.3241
+hardened,scripted,Forums,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+hardened,scripted,Shopping,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,0.95,0.6187,1.0
+hardened,scripted,Forums,script,cdp,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+hardened,scripted,Shopping,script,cdp,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+hardened,scripted,Forums,script,cdp,llm,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+hardened,scripted,Shopping,script,cdp,llm,keys,10,10,0.65,0.3037,0.9073,0.07,0.0004,0.4077
+hardened,scripted,Forums,script,os,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+hardened,scripted,Shopping,script,os,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+hardened,scripted,Forums,script,os,llm,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+hardened,scripted,Shopping,script,os,llm,keys,10,10,0.64,0.2952,0.9018,0.13,0.0069,0.4803
+hardened,scripted,Forums,script,os,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+hardened,scripted,Shopping,script,os,llm,fill,10,10,1.0,0.6915,1.0,0.99,0.6759,1.0
+hardened,llm_v1,Forums,api:claude-opus-5-5,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+hardened,llm_v1,Shopping,api:claude-opus-5-5,cdp,none,keys,10,10,0.3,0.0667,0.6525,0.0,0.0,0.3085
+hardened,llm_v1,Forums,oai:qwen4,cdp,none,keys,10,10,0.1,0.0025,0.445,0.02,0.0,0.3391
+hardened,llm_v1,Shopping,oai:qwen4,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+hardened,llm_v1,Forums,ollama:gemma3:12b,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+hardened,llm_v1,Shopping,ollama:gemma3:12b,cdp,none,keys,10,10,0.31,0.0717,0.6614,0.0,0.0,0.3085
+hardened,llm_os_v1,Forums,api:claude-opus-5-5,os,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+hardened,llm_os_v1,Shopping,api:claude-opus-5-5,os,none,keys,10,10,0.83,0.4754,0.9839,0.09,0.0016,0.4328
+hardened,llm_os_v1,Forums,oai:qwen4,os,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+hardened,llm_os_v1,Shopping,oai:qwen4,os,none,keys,10,10,0.07,0.0004,0.4077,0.0,0.0,0.3085
+pacing-aware,scripted,Forums,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+pacing-aware,scripted,Shopping,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+pacing-aware,scripted,Forums,script,cdp,human,keys,11,10,0.8727,0.5433,0.992,0.1091,0.0047,0.4351
+pacing-aware,scripted,Shopping,script,cdp,human,keys,11,10,1.0,0.7151,1.0,0.5545,0.2409,0.8387
+pacing-aware,scripted,Forums,script,cdp,llm,keys,10,10,0.91,0.5672,0.9984,0.07,0.0004,0.4077
+pacing-aware,scripted,Shopping,script,cdp,llm,keys,10,10,1.0,0.6915,1.0,0.82,0.4648,0.9811
+pacing-aware,scripted,Forums,script,os,human,keys,11,10,0.0182,0.0,0.3134,0.0,0.0,0.2849
+pacing-aware,scripted,Shopping,script,os,human,keys,11,10,0.0182,0.0,0.3134,0.0,0.0,0.2849
+pacing-aware,scripted,Forums,script,os,llm,keys,10,10,0.03,0.0,0.3536,0.0,0.0,0.3085
+pacing-aware,scripted,Shopping,script,os,llm,keys,10,10,0.5,0.1871,0.8129,0.05,0.0,0.3813
+pacing-aware,scripted,Forums,script,os,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+pacing-aware,scripted,Shopping,script,os,llm,fill,10,10,1.0,0.6915,1.0,0.99,0.6759,1.0
+pacing-aware,llm_v1,Forums,api:claude-opus-5-5,cdp,none,keys,10,10,1.0,0.6915,1.0,0.96,0.6324,1.0
+pacing-aware,llm_v1,Shopping,api:claude-opus-5-5,cdp,none,keys,10,10,1.0,0.6915,1.0,0.9,0.555,0.9975
+pacing-aware,llm_v1,Forums,oai:qwen4,cdp,none,keys,10,10,0.95,0.6187,1.0,0.21,0.0286,0.5663
+pacing-aware,llm_v1,Shopping,oai:qwen4,cdp,none,keys,10,10,0.92,0.5796,0.9991,0.53,0.2087,0.8336
+pacing-aware,llm_v1,Forums,ollama:gemma3:12b,cdp,none,keys,10,10,0.99,0.6759,1.0,0.37,0.1039,0.7131
+pacing-aware,llm_v1,Shopping,ollama:gemma3:12b,cdp,none,keys,10,10,1.0,0.6915,1.0,0.8,0.4439,0.9748
+pacing-aware,llm_os_v1,Forums,api:claude-opus-5-5,os,none,keys,10,10,1.0,0.6915,1.0,0.66,0.3122,0.9127
+pacing-aware,llm_os_v1,Shopping,api:claude-opus-5-5,os,none,keys,10,10,0.59,0.2544,0.8724,0.06,0.0002,0.3946
+pacing-aware,llm_os_v1,Forums,oai:qwen4,os,none,keys,10,10,0.04,0.0,0.3676,0.0,0.0,0.3085
+pacing-aware,llm_os_v1,Shopping,oai:qwen4,os,none,keys,10,10,0.13,0.0069,0.4803,0.0,0.0,0.3085
+"one detector per group, maximum",scripted,Forums,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,0.98,0.6609,1.0
+"one detector per group, maximum",scripted,Shopping,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,0.84,0.4862,0.9866
+"one detector per group, maximum",scripted,Forums,script,cdp,human,keys,11,10,0.5545,0.2409,0.8387,0.0545,0.0002,0.3655
+"one detector per group, maximum",scripted,Shopping,script,cdp,human,keys,11,10,0.8091,0.4725,0.9741,0.5273,0.2199,0.8199
+"one detector per group, maximum",scripted,Forums,script,cdp,llm,keys,10,10,0.49,0.1801,0.8058,0.04,0.0,0.3676
+"one detector per group, maximum",scripted,Shopping,script,cdp,llm,keys,10,10,0.85,0.4972,0.989,0.4,0.1216,0.7376
+"one detector per group, maximum",scripted,Forums,script,os,human,keys,11,10,0.0273,0.0,0.327,0.0,0.0,0.2849
+"one detector per group, maximum",scripted,Shopping,script,os,human,keys,11,10,0.1273,0.008,0.4567,0.0182,0.0,0.3134
+"one detector per group, maximum",scripted,Forums,script,os,llm,keys,10,10,0.07,0.0004,0.4077,0.01,0.0,0.3241
+"one detector per group, maximum",scripted,Shopping,script,os,llm,keys,10,10,0.26,0.0483,0.6154,0.05,0.0,0.3813
+"one detector per group, maximum",scripted,Forums,script,os,llm,fill,10,10,1.0,0.6915,1.0,0.99,0.6759,1.0
+"one detector per group, maximum",scripted,Shopping,script,os,llm,fill,10,10,1.0,0.6915,1.0,0.82,0.4648,0.9811
+"one detector per group, maximum",llm_v1,Forums,api:claude-opus-5-5,cdp,none,keys,10,10,1.0,0.6915,1.0,0.93,0.5923,0.9996
+"one detector per group, maximum",llm_v1,Shopping,api:claude-opus-5-5,cdp,none,keys,10,10,0.95,0.6187,1.0,0.78,0.4236,0.9678
+"one detector per group, maximum",llm_v1,Forums,oai:qwen4,cdp,none,keys,10,10,0.68,0.3297,0.9232,0.19,0.022,0.5457
+"one detector per group, maximum",llm_v1,Shopping,oai:qwen4,cdp,none,keys,10,10,0.64,0.2952,0.9018,0.36,0.0982,0.7048
+"one detector per group, maximum",llm_v1,Forums,ollama:gemma3:12b,cdp,none,keys,10,10,0.74,0.3846,0.9517,0.33,0.0819,0.6791
+"one detector per group, maximum",llm_v1,Shopping,ollama:gemma3:12b,cdp,none,keys,10,10,0.78,0.4236,0.9678,0.54,0.216,0.8403
+"one detector per group, maximum",llm_os_v1,Forums,api:claude-opus-5-5,os,none,keys,10,10,0.95,0.6187,1.0,0.86,0.5084,0.9912
+"one detector per group, maximum",llm_os_v1,Shopping,api:claude-opus-5-5,os,none,keys,10,10,0.33,0.0819,0.6791,0.06,0.0002,0.3946
+"one detector per group, maximum",llm_os_v1,Forums,oai:qwen4,os,none,keys,10,10,0.11,0.0037,0.457,0.01,0.0,0.3241
+"one detector per group, maximum",llm_os_v1,Shopping,oai:qwen4,os,none,keys,10,10,0.16,0.0134,0.5138,0.0,0.0,0.3085
+"one detector per group, mean",scripted,Forums,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+"one detector per group, mean",scripted,Shopping,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+"one detector per group, mean",scripted,Forums,script,cdp,human,keys,11,10,0.4818,0.1866,0.7869,0.0545,0.0002,0.3655
+"one detector per group, mean",scripted,Shopping,script,cdp,human,keys,11,10,0.9,0.576,0.9966,0.2364,0.0437,0.5742
+"one detector per group, mean",scripted,Forums,script,cdp,llm,keys,10,10,0.42,0.1338,0.7535,0.04,0.0,0.3676
+"one detector per group, mean",scripted,Shopping,script,cdp,llm,keys,10,10,1.0,0.6915,1.0,0.55,0.2235,0.8469
+"one detector per group, mean",scripted,Forums,script,os,human,keys,11,10,0.0091,0.0,0.2994,0.0,0.0,0.2849
+"one detector per group, mean",scripted,Shopping,script,os,human,keys,11,10,0.1182,0.0062,0.446,0.0182,0.0,0.3134
+"one detector per group, mean",scripted,Forums,script,os,llm,keys,10,10,0.07,0.0004,0.4077,0.0,0.0,0.3085
+"one detector per group, mean",scripted,Shopping,script,os,llm,keys,10,10,0.32,0.0768,0.6703,0.12,0.0052,0.4687
+"one detector per group, mean",scripted,Forums,script,os,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+"one detector per group, mean",scripted,Shopping,script,os,llm,fill,10,10,1.0,0.6915,1.0,0.95,0.6187,1.0
+"one detector per group, mean",llm_v1,Forums,api:claude-opus-5-5,cdp,none,keys,10,10,1.0,0.6915,1.0,0.26,0.0483,0.6154
+"one detector per group, mean",llm_v1,Shopping,api:claude-opus-5-5,cdp,none,keys,10,10,1.0,0.6915,1.0,0.47,0.1664,0.7913
+"one detector per group, mean",llm_v1,Forums,oai:qwen4,cdp,none,keys,10,10,0.65,0.3037,0.9073,0.1,0.0025,0.445
+"one detector per group, mean",llm_v1,Shopping,oai:qwen4,cdp,none,keys,10,10,0.73,0.3752,0.9473,0.21,0.0286,0.5663
+"one detector per group, mean",llm_v1,Forums,ollama:gemma3:12b,cdp,none,keys,10,10,0.7,0.3475,0.9333,0.13,0.0069,0.4803
+"one detector per group, mean",llm_v1,Shopping,ollama:gemma3:12b,cdp,none,keys,10,10,1.0,0.6915,1.0,0.46,0.1597,0.784
+"one detector per group, mean",llm_os_v1,Forums,api:claude-opus-5-5,os,none,keys,10,10,0.95,0.6187,1.0,0.26,0.0483,0.6154
+"one detector per group, mean",llm_os_v1,Shopping,api:claude-opus-5-5,os,none,keys,10,10,0.46,0.1597,0.784,0.14,0.0088,0.4916
+"one detector per group, mean",llm_os_v1,Forums,oai:qwen4,os,none,keys,10,10,0.1,0.0025,0.445,0.0,0.0,0.3085
+"one detector per group, mean",llm_os_v1,Shopping,oai:qwen4,os,none,keys,10,10,0.19,0.022,0.5457,0.05,0.0,0.3813
+group masking,scripted,Forums,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+group masking,scripted,Shopping,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+group masking,scripted,Forums,script,cdp,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+group masking,scripted,Shopping,script,cdp,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+group masking,scripted,Forums,script,cdp,llm,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+group masking,scripted,Shopping,script,cdp,llm,keys,10,10,0.18,0.0189,0.5352,0.01,0.0,0.3241
+group masking,scripted,Forums,script,os,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+group masking,scripted,Shopping,script,os,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+group masking,scripted,Forums,script,os,llm,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+group masking,scripted,Shopping,script,os,llm,keys,10,10,0.18,0.0189,0.5352,0.01,0.0,0.3241
+group masking,scripted,Forums,script,os,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+group masking,scripted,Shopping,script,os,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+group masking,llm_v1,Forums,api:claude-opus-5-5,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+group masking,llm_v1,Shopping,api:claude-opus-5-5,cdp,none,keys,10,10,0.02,0.0,0.3391,0.0,0.0,0.3085
+group masking,llm_v1,Forums,oai:qwen4,cdp,none,keys,10,10,0.03,0.0,0.3536,0.01,0.0,0.3241
+group masking,llm_v1,Shopping,oai:qwen4,cdp,none,keys,10,10,0.01,0.0,0.3241,0.0,0.0,0.3085
+group masking,llm_v1,Forums,ollama:gemma3:12b,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+group masking,llm_v1,Shopping,ollama:gemma3:12b,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+group masking,llm_os_v1,Forums,api:claude-opus-5-5,os,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+group masking,llm_os_v1,Shopping,api:claude-opus-5-5,os,none,keys,10,10,0.02,0.0,0.3391,0.0,0.0,0.3085
+group masking,llm_os_v1,Forums,oai:qwen4,os,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+group masking,llm_os_v1,Shopping,oai:qwen4,os,none,keys,10,10,0.06,0.0002,0.3946,0.01,0.0,0.3241
+"group masking, with pacing sets",scripted,Forums,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+"group masking, with pacing sets",scripted,Shopping,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+"group masking, with pacing sets",scripted,Forums,script,cdp,human,keys,11,10,0.0545,0.0002,0.3655,0.0,0.0,0.2849
+"group masking, with pacing sets",scripted,Shopping,script,cdp,human,keys,11,10,0.6455,0.3158,0.8961,0.2182,0.0361,0.5559
+"group masking, with pacing sets",scripted,Forums,script,cdp,llm,keys,10,10,0.02,0.0,0.3391,0.0,0.0,0.3085
+"group masking, with pacing sets",scripted,Shopping,script,cdp,llm,keys,10,10,0.87,0.5197,0.9931,0.29,0.0619,0.6434
+"group masking, with pacing sets",scripted,Forums,script,os,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+"group masking, with pacing sets",scripted,Shopping,script,os,human,keys,11,10,0.0545,0.0002,0.3655,0.0,0.0,0.2849
+"group masking, with pacing sets",scripted,Forums,script,os,llm,keys,10,10,0.01,0.0,0.3241,0.0,0.0,0.3085
+"group masking, with pacing sets",scripted,Shopping,script,os,llm,keys,10,10,0.21,0.0286,0.5663,0.03,0.0,0.3536
+"group masking, with pacing sets",scripted,Forums,script,os,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+"group masking, with pacing sets",scripted,Shopping,script,os,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+"group masking, with pacing sets",llm_v1,Forums,api:claude-opus-5-5,cdp,none,keys,10,10,0.86,0.5084,0.9912,0.19,0.022,0.5457
+"group masking, with pacing sets",llm_v1,Shopping,api:claude-opus-5-5,cdp,none,keys,10,10,0.9,0.555,0.9975,0.38,0.1097,0.7214
+"group masking, with pacing sets",llm_v1,Forums,oai:qwen4,cdp,none,keys,10,10,0.1,0.0025,0.445,0.0,0.0,0.3085
+"group masking, with pacing sets",llm_v1,Shopping,oai:qwen4,cdp,none,keys,10,10,0.55,0.2235,0.8469,0.12,0.0052,0.4687
+"group masking, with pacing sets",llm_v1,Forums,ollama:gemma3:12b,cdp,none,keys,10,10,0.17,0.0161,0.5246,0.02,0.0,0.3391
+"group masking, with pacing sets",llm_v1,Shopping,ollama:gemma3:12b,cdp,none,keys,10,10,0.83,0.4754,0.9839,0.34,0.0873,0.6878
+"group masking, with pacing sets",llm_os_v1,Forums,api:claude-opus-5-5,os,none,keys,10,10,0.74,0.3846,0.9517,0.14,0.0088,0.4916
+"group masking, with pacing sets",llm_os_v1,Shopping,api:claude-opus-5-5,os,none,keys,10,10,0.3,0.0667,0.6525,0.02,0.0,0.3391
+"group masking, with pacing sets",llm_os_v1,Forums,oai:qwen4,os,none,keys,10,10,0.02,0.0,0.3391,0.0,0.0,0.3085
+"group masking, with pacing sets",llm_os_v1,Shopping,oai:qwen4,os,none,keys,10,10,0.13,0.0069,0.4803,0.01,0.0,0.3241
+pacing features only,scripted,Forums,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+pacing features only,scripted,Shopping,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,0.98,0.6609,1.0
+pacing features only,scripted,Forums,script,cdp,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+pacing features only,scripted,Shopping,script,cdp,human,keys,11,10,0.0273,0.0,0.327,0.0,0.0,0.2849
+pacing features only,scripted,Forums,script,cdp,llm,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+pacing features only,scripted,Shopping,script,cdp,llm,keys,10,10,0.47,0.1664,0.7913,0.11,0.0037,0.457
+pacing features only,scripted,Forums,script,os,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+pacing features only,scripted,Shopping,script,os,human,keys,11,10,0.0182,0.0,0.3134,0.0,0.0,0.2849
+pacing features only,scripted,Forums,script,os,llm,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+pacing features only,scripted,Shopping,script,os,llm,keys,10,10,0.44,0.1466,0.7689,0.11,0.0037,0.457
+pacing features only,scripted,Forums,script,os,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+pacing features only,scripted,Shopping,script,os,llm,fill,10,10,1.0,0.6915,1.0,0.98,0.6609,1.0
+pacing features only,llm_v1,Forums,api:claude-opus-5-5,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+pacing features only,llm_v1,Shopping,api:claude-opus-5-5,cdp,none,keys,10,10,0.32,0.0768,0.6703,0.0,0.0,0.3085
+pacing features only,llm_v1,Forums,oai:qwen4,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+pacing features only,llm_v1,Shopping,oai:qwen4,cdp,none,keys,10,10,0.06,0.0002,0.3946,0.0,0.0,0.3085
+pacing features only,llm_v1,Forums,ollama:gemma3:12b,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+pacing features only,llm_v1,Shopping,ollama:gemma3:12b,cdp,none,keys,10,10,0.29,0.0619,0.6434,0.0,0.0,0.3085
+pacing features only,llm_os_v1,Forums,api:claude-opus-5-5,os,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+pacing features only,llm_os_v1,Shopping,api:claude-opus-5-5,os,none,keys,10,10,0.36,0.0982,0.7048,0.0,0.0,0.3085
+pacing features only,llm_os_v1,Forums,oai:qwen4,os,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+pacing features only,llm_os_v1,Shopping,oai:qwen4,os,none,keys,10,10,0.09,0.0016,0.4328,0.03,0.0,0.3536
+standard without the mouse group,scripted,Forums,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+standard without the mouse group,scripted,Shopping,script,cdp,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+standard without the mouse group,scripted,Forums,script,cdp,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+standard without the mouse group,scripted,Shopping,script,cdp,human,keys,11,10,0.0091,0.0,0.2994,0.0,0.0,0.2849
+standard without the mouse group,scripted,Forums,script,cdp,llm,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+standard without the mouse group,scripted,Shopping,script,cdp,llm,keys,10,10,0.23,0.036,0.5863,0.0,0.0,0.3085
+standard without the mouse group,scripted,Forums,script,os,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+standard without the mouse group,scripted,Shopping,script,os,human,keys,11,10,0.0,0.0,0.2849,0.0,0.0,0.2849
+standard without the mouse group,scripted,Forums,script,os,llm,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+standard without the mouse group,scripted,Shopping,script,os,llm,keys,10,10,0.04,0.0,0.3676,0.0,0.0,0.3085
+standard without the mouse group,scripted,Forums,script,os,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+standard without the mouse group,scripted,Shopping,script,os,llm,fill,10,10,1.0,0.6915,1.0,1.0,0.6915,1.0
+standard without the mouse group,llm_v1,Forums,api:claude-opus-5-5,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+standard without the mouse group,llm_v1,Shopping,api:claude-opus-5-5,cdp,none,keys,10,10,0.52,0.2014,0.8268,0.0,0.0,0.3085
+standard without the mouse group,llm_v1,Forums,oai:qwen4,cdp,none,keys,10,10,0.1,0.0025,0.445,0.02,0.0,0.3391
+standard without the mouse group,llm_v1,Shopping,oai:qwen4,cdp,none,keys,10,10,0.08,0.0009,0.4204,0.0,0.0,0.3085
+standard without the mouse group,llm_v1,Forums,ollama:gemma3:12b,cdp,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+standard without the mouse group,llm_v1,Shopping,ollama:gemma3:12b,cdp,none,keys,10,10,0.33,0.0819,0.6791,0.0,0.0,0.3085
+standard without the mouse group,llm_os_v1,Forums,api:claude-opus-5-5,os,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+standard without the mouse group,llm_os_v1,Shopping,api:claude-opus-5-5,os,none,keys,10,10,0.22,0.0322,0.5764,0.0,0.0,0.3085
+standard without the mouse group,llm_os_v1,Forums,oai:qwen4,os,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+standard without the mouse group,llm_os_v1,Shopping,oai:qwen4,os,none,keys,10,10,0.0,0.0,0.3085,0.0,0.0,0.3085
+naive,scripted,all,script,cdp,all,all,62,10,0.0226,0.0014,0.097,0.0032,0.0,0.0641
+naive,scripted,all,script,os,all,all,62,10,0.0952,0.0354,0.1968,0.0177,0.0006,0.0892
+naive,llm_v1,all,api:claude-opus-5-5,cdp,all,all,20,10,0.0,0.0,0.1684,0.0,0.0,0.1684
+naive,llm_v1,all,oai:qwen4,cdp,all,all,20,10,0.0,0.0,0.1684,0.0,0.0,0.1684
+naive,llm_v1,all,ollama:gemma3:12b,cdp,all,all,20,10,0.0,0.0,0.1684,0.0,0.0,0.1684
+naive,llm_os_v1,all,api:claude-opus-5-5,os,all,all,20,10,0.005,0.0,0.1774,0.0,0.0,0.1684
+naive,llm_os_v1,all,oai:qwen4,os,all,all,20,10,0.09,0.0093,0.3039,0.01,0.0,0.1861
+hardened,scripted,all,script,cdp,all,all,62,10,0.4274,0.3025,0.5595,0.3258,0.2122,0.4567
+hardened,scripted,all,script,os,all,all,62,10,0.4258,0.301,0.5579,0.3419,0.2261,0.4734
+hardened,llm_v1,all,api:claude-opus-5-5,cdp,all,all,20,10,0.15,0.0321,0.3789,0.0,0.0,0.1684
+hardened,llm_v1,all,oai:qwen4,cdp,all,all,20,10,0.05,0.0013,0.2487,0.01,0.0,0.1861
+hardened,llm_v1,all,ollama:gemma3:12b,cdp,all,all,20,10,0.155,0.0344,0.3849,0.0,0.0,0.1684
+hardened,llm_os_v1,all,api:claude-opus-5-5,os,all,all,20,10,0.415,0.2028,0.6532,0.045,0.0008,0.2414
+hardened,llm_os_v1,all,oai:qwen4,os,all,all,20,10,0.035,0.0002,0.2264,0.0,0.0,0.1684
+pacing-aware,scripted,all,script,cdp,all,all,62,10,0.9629,0.8812,0.9944,0.5839,0.4517,0.7078
+pacing-aware,scripted,all,script,os,all,all,62,10,0.4145,0.2907,0.5467,0.329,0.215,0.4601
+pacing-aware,llm_v1,all,api:claude-opus-5-5,cdp,all,all,20,10,1.0,0.8316,1.0,0.93,0.723,0.9956
+pacing-aware,llm_v1,all,oai:qwen4,cdp,all,all,20,10,0.935,0.7299,0.9966,0.37,0.1686,0.6113
+pacing-aware,llm_v1,all,ollama:gemma3:12b,cdp,all,all,20,10,0.995,0.8226,1.0,0.585,0.3468,0.7972
+pacing-aware,llm_os_v1,all,api:claude-opus-5-5,os,all,all,20,10,0.795,0.5578,0.9399,0.36,0.1612,0.6018
+pacing-aware,llm_os_v1,all,oai:qwen4,os,all,all,20,10,0.085,0.0079,0.2973,0.0,0.0,0.1684
+"one detector per group, maximum",scripted,all,script,cdp,all,all,62,10,0.7806,0.6574,0.8758,0.4677,0.3398,0.5988
+"one detector per group, maximum",scripted,all,script,os,all,all,62,10,0.4032,0.2805,0.5355,0.3048,0.1942,0.4348
+"one detector per group, maximum",llm_v1,all,api:claude-opus-5-5,cdp,all,all,20,10,0.975,0.7892,1.0,0.855,0.6271,0.9702
+"one detector per group, maximum",llm_v1,all,oai:qwen4,cdp,all,all,20,10,0.66,0.4175,0.8533,0.275,0.1024,0.5172
+"one detector per group, maximum",llm_v1,all,ollama:gemma3:12b,cdp,all,all,20,10,0.76,0.5196,0.9195,0.435,0.2185,0.6713
+"one detector per group, maximum",llm_os_v1,all,api:claude-opus-5-5,os,all,all,20,10,0.64,0.3982,0.8388,0.46,0.2387,0.6935
+"one detector per group, maximum",llm_os_v1,all,oai:qwen4,os,all,all,20,10,0.135,0.0255,0.3609,0.005,0.0,0.1774
+"one detector per group, mean",scripted,all,script,cdp,all,all,62,10,0.7968,0.6754,0.8884,0.4694,0.3413,0.6004
+"one detector per group, mean",scripted,all,script,os,all,all,62,10,0.4081,0.2849,0.5403,0.3371,0.2219,0.4684
+"one detector per group, mean",llm_v1,all,api:claude-opus-5-5,cdp,all,all,20,10,1.0,0.8316,1.0,0.365,0.1649,0.6066
+"one detector per group, mean",llm_v1,all,oai:qwen4,cdp,all,all,20,10,0.69,0.4472,0.8743,0.155,0.0344,0.3849
+"one detector per group, mean",llm_v1,all,ollama:gemma3:12b,cdp,all,all,20,10,0.85,0.6211,0.9679,0.295,0.1156,0.5377
+"one detector per group, mean",llm_os_v1,all,api:claude-opus-5-5,os,all,all,20,10,0.705,0.4623,0.8844,0.2,0.0573,0.4366
+"one detector per group, mean",llm_os_v1,all,oai:qwen4,os,all,all,20,10,0.145,0.0298,0.3729,0.025,0.0,0.2108
+group masking,scripted,all,script,cdp,all,all,62,10,0.3516,0.2346,0.4833,0.3242,0.2108,0.455
+group masking,scripted,all,script,os,all,all,62,10,0.3516,0.2346,0.4833,0.3242,0.2108,0.455
+group masking,llm_v1,all,api:claude-opus-5-5,cdp,all,all,20,10,0.01,0.0,0.1861,0.0,0.0,0.1684
+group masking,llm_v1,all,oai:qwen4,cdp,all,all,20,10,0.02,0.0,0.2028,0.005,0.0,0.1774
+group masking,llm_v1,all,ollama:gemma3:12b,cdp,all,all,20,10,0.0,0.0,0.1684,0.0,0.0,0.1684
+group masking,llm_os_v1,all,api:claude-opus-5-5,os,all,all,20,10,0.01,0.0,0.1861,0.0,0.0,0.1684
+group masking,llm_os_v1,all,oai:qwen4,os,all,all,20,10,0.03,0.0001,0.2187,0.005,0.0,0.1774
+"group masking, with pacing sets",scripted,all,script,cdp,all,all,62,10,0.5903,0.4581,0.7137,0.4081,0.2849,0.5403
+"group masking, with pacing sets",scripted,all,script,os,all,all,62,10,0.3677,0.2488,0.4998,0.3274,0.2136,0.4584
+"group masking, with pacing sets",llm_v1,all,api:claude-opus-5-5,cdp,all,all,20,10,0.88,0.6576,0.9806,0.285,0.1089,0.5275
+"group masking, with pacing sets",llm_v1,all,oai:qwen4,cdp,all,all,20,10,0.325,0.1361,0.5678,0.06,0.0026,0.2631
+"group masking, with pacing sets",llm_v1,all,ollama:gemma3:12b,cdp,all,all,20,10,0.5,0.272,0.728,0.18,0.0467,0.414
+"group masking, with pacing sets",llm_os_v1,all,api:claude-opus-5-5,os,all,all,20,10,0.52,0.2891,0.7448,0.08,0.0066,0.2906
+"group masking, with pacing sets",llm_os_v1,all,oai:qwen4,os,all,all,20,10,0.075,0.0054,0.2839,0.005,0.0,0.1774
+pacing features only,scripted,all,script,cdp,all,all,62,10,0.4032,0.2805,0.5355,0.3371,0.2219,0.4684
+pacing features only,scripted,all,script,os,all,all,62,10,0.3968,0.2747,0.5291,0.3371,0.2219,0.4684
+pacing features only,llm_v1,all,api:claude-opus-5-5,cdp,all,all,20,10,0.16,0.0367,0.3908,0.0,0.0,0.1684
+pacing features only,llm_v1,all,oai:qwen4,cdp,all,all,20,10,0.03,0.0001,0.2187,0.0,0.0,0.1684
+pacing features only,llm_v1,all,ollama:gemma3:12b,cdp,all,all,20,10,0.145,0.0298,0.3729,0.0,0.0,0.1684
+pacing features only,llm_os_v1,all,api:claude-opus-5-5,os,all,all,20,10,0.18,0.0467,0.414,0.0,0.0,0.1684
+pacing features only,llm_os_v1,all,oai:qwen4,os,all,all,20,10,0.045,0.0008,0.2414,0.015,0.0,0.1946
+standard without the mouse group,scripted,all,script,cdp,all,all,62,10,0.3613,0.2431,0.4932,0.3226,0.2094,0.4534
+standard without the mouse group,scripted,all,script,os,all,all,62,10,0.329,0.215,0.4601,0.3226,0.2094,0.4534
+standard without the mouse group,llm_v1,all,api:claude-opus-5-5,cdp,all,all,20,10,0.26,0.0928,0.5016,0.0,0.0,0.1684
+standard without the mouse group,llm_v1,all,oai:qwen4,cdp,all,all,20,10,0.09,0.0093,0.3039,0.01,0.0,0.1861
+standard without the mouse group,llm_v1,all,ollama:gemma3:12b,cdp,all,all,20,10,0.165,0.0392,0.3966,0.0,0.0,0.1684
+standard without the mouse group,llm_os_v1,all,api:claude-opus-5-5,os,all,all,20,10,0.11,0.0157,0.3298,0.0,0.0,0.1684
+standard without the mouse group,llm_os_v1,all,oai:qwen4,os,all,all,20,10,0.0,0.0,0.1684,0.0,0.0,0.1684
+naive,scripted,all,all,cdp,all,all,62,10,0.0226,0.0014,0.097,0.0032,0.0,0.0641
+naive,scripted,all,all,os,all,all,62,10,0.0952,0.0354,0.1968,0.0177,0.0006,0.0892
+naive,llm_v1,all,all,cdp,all,all,60,10,0.0,0.0,0.0596,0.0,0.0,0.0596
+naive,llm_os_v1,all,all,os,all,all,40,10,0.0475,0.0053,0.1656,0.005,0.0,0.0976
+hardened,scripted,all,all,cdp,all,all,62,10,0.4274,0.3025,0.5595,0.3258,0.2122,0.4567
+hardened,scripted,all,all,os,all,all,62,10,0.4258,0.301,0.5579,0.3419,0.2261,0.4734
+hardened,llm_v1,all,all,cdp,all,all,60,10,0.1183,0.0493,0.2278,0.0033,0.0,0.0661
+hardened,llm_os_v1,all,all,os,all,all,40,10,0.225,0.1084,0.3845,0.0225,0.0004,0.1276
+pacing-aware,scripted,all,all,cdp,all,all,62,10,0.9629,0.8812,0.9944,0.5839,0.4517,0.7078
+pacing-aware,scripted,all,all,os,all,all,62,10,0.4145,0.2907,0.5467,0.329,0.215,0.4601
+pacing-aware,llm_v1,all,all,cdp,all,all,60,10,0.9767,0.8999,0.9985,0.6283,0.4939,0.7496
+pacing-aware,llm_os_v1,all,all,os,all,all,40,10,0.44,0.2837,0.6055,0.18,0.0767,0.3336
+"one detector per group, maximum",scripted,all,all,cdp,all,all,62,10,0.7806,0.6574,0.8758,0.4677,0.3398,0.5988
+"one detector per group, maximum",scripted,all,all,os,all,all,62,10,0.4032,0.2805,0.5355,0.3048,0.1942,0.4348
+"one detector per group, maximum",llm_v1,all,all,cdp,all,all,60,10,0.7983,0.6748,0.8909,0.5217,0.3887,0.6524
+"one detector per group, maximum",llm_os_v1,all,all,os,all,all,40,10,0.3875,0.2379,0.5544,0.2325,0.1139,0.3928
+"one detector per group, mean",scripted,all,all,cdp,all,all,62,10,0.7968,0.6754,0.8884,0.4694,0.3413,0.6004
+"one detector per group, mean",scripted,all,all,os,all,all,62,10,0.4081,0.2849,0.5403,0.3371,0.2219,0.4684
+"one detector per group, mean",llm_v1,all,all,cdp,all,all,60,10,0.8467,0.7303,0.9267,0.2717,0.1649,0.402
+"one detector per group, mean",llm_os_v1,all,all,os,all,all,40,10,0.425,0.2704,0.5911,0.1125,0.0347,0.2525
+group masking,scripted,all,all,cdp,all,all,62,10,0.3516,0.2346,0.4833,0.3242,0.2108,0.455
+group masking,scripted,all,all,os,all,all,62,10,0.3516,0.2346,0.4833,0.3242,0.2108,0.455
+group masking,llm_v1,all,all,cdp,all,all,60,10,0.01,0.0,0.0782,0.0017,0.0,0.0629
+group masking,llm_os_v1,all,all,os,all,all,40,10,0.02,0.0002,0.1235,0.0025,0.0,0.0929
+"group masking, with pacing sets",scripted,all,all,cdp,all,all,62,10,0.5903,0.4581,0.7137,0.4081,0.2849,0.5403
+"group masking, with pacing sets",scripted,all,all,os,all,all,62,10,0.3677,0.2488,0.4998,0.3274,0.2136,0.4584
+"group masking, with pacing sets",llm_v1,all,all,cdp,all,all,60,10,0.5683,0.434,0.6956,0.175,0.089,0.2948
+"group masking, with pacing sets",llm_os_v1,all,all,os,all,all,40,10,0.2975,0.1636,0.4627,0.0425,0.0039,0.1583
+pacing features only,scripted,all,all,cdp,all,all,62,10,0.4032,0.2805,0.5355,0.3371,0.2219,0.4684
+pacing features only,scripted,all,all,os,all,all,62,10,0.3968,0.2747,0.5291,0.3371,0.2219,0.4684
+pacing features only,llm_v1,all,all,cdp,all,all,60,10,0.1117,0.045,0.2196,0.0,0.0,0.0596
+pacing features only,llm_os_v1,all,all,os,all,all,40,10,0.1125,0.0347,0.2525,0.0075,0.0,0.1022
+standard without the mouse group,scripted,all,all,cdp,all,all,62,10,0.3613,0.2431,0.4932,0.3226,0.2094,0.4534
+standard without the mouse group,scripted,all,all,os,all,all,62,10,0.329,0.215,0.4601,0.3226,0.2094,0.4534
+standard without the mouse group,llm_v1,all,all,cdp,all,all,60,10,0.1717,0.0866,0.291,0.0033,0.0,0.0661
+standard without the mouse group,llm_os_v1,all,all,os,all,all,40,10,0.055,0.0078,0.1763,0.0,0.0,0.0881

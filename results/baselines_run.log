@@ -1,0 +1,29 @@
+224 sessions: {'llm_os_v1': 40, 'llm_v1': 60, 'scripted': 124} | seeds: 10
+seeds already done: []
+  seed 0: done (3s)
+  seed 1: done (6s)
+  seed 2: done (9s)
+  seed 3: done (12s)
+  seed 4: done (15s)
+  seed 5: done (17s)
+  seed 6: done (20s)
+  seed 7: done (23s)
+  seed 8: done (26s)
+  seed 9: done (29s)
+scripted: rows compared 3720, decisions that differ from detector_scores.csv: 0, max |score difference| 0.00e+00
+llm_v1: rows compared 1800, decisions that differ from detector_scores.csv: 0, max |score difference| 0.00e+00
+llm_os_v1: rows compared 1200, decisions that differ from detector_scores.csv: 0, max |score difference| 0.00e+00
+REPRODUCTION exact
+model                                naive  hardened  pacing-aware  one detector per group, maximum  one detector per group, mean  group masking  group masking, with pacing sets  pacing features only  standard without the mouse group
+set       agent               input                                                                                                                                                                                                      
+scripted  script              cdp      2.3      42.7          96.3                             78.1                          79.7           35.2                             59.0                  40.3                              36.1
+                              os       9.5      42.6          41.4                             40.3                          40.8           35.2                             36.8                  39.7                              32.9
+          all                 cdp      2.3      42.7          96.3                             78.1                          79.7           35.2                             59.0                  40.3                              36.1
+                              os       9.5      42.6          41.4                             40.3                          40.8           35.2                             36.8                  39.7                              32.9
+llm_v1    api:claude-opus-5-5 cdp      0.0      15.0         100.0                             97.5                         100.0            1.0                             88.0                  16.0                              26.0
+          oai:qwen4           cdp      0.0       5.0          93.5                             66.0                          69.0            2.0                             32.5                   3.0                               9.0
+          ollama:gemma3:12b   cdp      0.0      15.5          99.5                             76.0                          85.0            0.0                             50.0                  14.5                              16.5
+          all                 cdp      0.0      11.8          97.7                             79.8                          84.7            1.0                             56.8                  11.2                              17.2
+llm_os_v1 api:claude-opus-5-5 os       0.5      41.5          79.5                             64.0                          70.5            1.0                             52.0                  18.0                              11.0
+          oai:qwen4           os       9.0       3.5           8.5                             13.5                          14.5            3.0                              7.5                   4.5                               0.0
+          all                 os       4.8      22.5          44.0                             38.8                          42.5            2.0                             29.8                  11.2                               5.5
